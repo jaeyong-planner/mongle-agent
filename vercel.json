@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/briefing",
+      "destination": "/api/briefing.mjs"
+    },
+    {
+      "source": "/api/cue-loop",
+      "destination": "/api/cue-loop.mjs"
+    },
+    {
+      "source": "/api/memory-schedule",
+      "destination": "/api/memory-schedule.mjs"
+    },
+    {
+      "source": "/kms",
+      "destination": "/kms/index.html"
+    }
+  ]
+}

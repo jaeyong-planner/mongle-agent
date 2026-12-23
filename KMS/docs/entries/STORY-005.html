@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORY-005 — CueAtlas 심볼로직 루프, Gmail 이벤트 지식 브리핑, AWS 스몰 브라우저 볼트(Bolt×Vault) 통합 구축 | MONGLE (Pickle-Next) KMS Atlas</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#ffffff; --ink:#17191c; --muted:#5c6470; --line:#e3dfd7; --accent:#c25219; --accent-soft:#fff3eb; --code-bg:#1b1f24; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; overflow-x:hidden; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .back-link { color:var(--accent); text-decoration:none; font-weight:700; font-size:14px; }
+    .meta-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#f1eee8; color:#2f353d; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+    .badge--foundation { background:var(--accent-soft); border-color:#f4bfa0; color:#9a3c0c; }
+    .badge--project { background:#eef4ff; border-color:#c6d9ff; color:#1d4ed8; }
+    h1 { margin:8px 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.25; letter-spacing:-0.02em; }
+    .key-tag { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--accent); font-weight:700; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+    .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-bottom:1px solid #f0ece4; padding-bottom:10px; margin-bottom:12px; }
+    .sec-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:800; font-size:13px; padding:2px 8px; border-radius:6px; background:#17191c; color:#fff; }
+    .type-pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:#9a3c0c; }
+    .sec-title { margin:0; font-size:17px; }
+    .sec-body p { margin:8px 0; }
+    .sec-body ul { margin:8px 0; padding-left:20px; }
+    .sec-body code { background:#f3efe9; padding:2px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
+    .code-block { background:var(--code-bg); color:#f3f4f6; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .code-block code { background:none; padding:0; color:inherit; }
+    .edge-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .edge-chip { display:inline-block; padding:6px 12px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; text-decoration:none; font-size:13px; max-width:100%; overflow-wrap:anywhere; }
+    .sym-link { color:#7c3aed; font-weight:600; text-decoration:none; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../index.html">&larr; MONGLE (Pickle-Next) KMS Atlas 전자사전으로 돌아가기</a>
+      <span class="muted">원본: <code>knowledge/stories/STORY-005-cueatlas-symbolic-loop-and-aws-small-browser.md</code></span>
+    </nav>
+    <div class="key-tag">STORY-005</div>
+    <h1>CueAtlas 심볼로직 루프, Gmail 이벤트 지식 브리핑, AWS 스몰 브라우저 볼트(Bolt×Vault) 통합 구축</h1>
+    <div class="meta-strip">
+      <span class="badge badge--project">프로젝트: pickle-next</span>
+      <span class="badge">작업 스토리 (Story/ADR)</span>
+      <span class="badge">P · 순차절차</span>
+      <span class="badge">시점: 2026-12-23 18:49 (implementation)</span>
+      
+      
+    </div>
+    
+      <section class="sec-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-code">1</span>
+          <span class="type-pill type-P">P · 순차절차</span>
+          <h2 class="sec-title">1. 작업 스토리: 절차기억 심볼로직 엔진 및 첫 번째 실전 서비스(Gmail 브리핑 + 스몰 브라우저 볼트) 구축</h2>
+        </div>
+        <div class="sec-body"></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-1">
+        <div class="sec-head">
+          <span class="sec-code">1-1</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-1. 배경 및 핵심 착안점</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>매번 새 세션마다 절차를 다시 프롬프트로 설명하는 기억 상실 문제를 해결하기 위해 <code>CueAtlas</code>의 심볼로직 구조(<code>Cue</code> 고정 키, <code>Route</code> 결과 분기, 한글 초성 탐색, UTF-8 바이트 예산 조회, <code>Run</code> 체크포인트)를 서비스 코어 런타임으로 채택했습니다.</li>
+<li>또한 클라우드 에이전트가 실제로 작동할 때 AWS 콘솔 기반의 경량 <strong>스몰 브라우저(Small Browser)</strong>가 마치 <strong>볼트(Bolt 라이브 작업창 × Vault 암호화 금고)</strong>처럼 옆에 뜨면서 DOM을 탐색·주입하고 승인을 받는 아키텍처를 결합했습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-2">
+        <div class="sec-head">
+          <span class="sec-code">1-2</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-2. 구현 결정 및 모듈 구성</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><code>services/cue-symbolic-engine.mjs</code>: 초성(<code>ㅁㅇㅂㄹㅍ</code>, <code>ㅅㅁㅂㄹㅇㅈ</code>) 탐색과 <code>--outcome</code> 기반 상태 전이, 로드맵 자동 진행, <code>cue-checks.json</code> 증적 출력을 지원하는 무의존성 ESM 심볼릭 엔진 구축.</li>
+<li><code>services/gmail-briefing-service.mjs</code> &amp; <code>services/aws-small-browser-runner.mjs</code>: 수신 메일 인젝션 격리 -&gt; 도메인 심볼 분류 -&gt; KMS 1-1-1 규칙 복원 -&gt; AWS 스몰 브라우저 볼트 스테이징 -&gt; 맞춤 조치 추천 브리핑 파이프라인 완성.</li>
+<li><code>vercel.json</code> &amp; <code>api/*.mjs</code>: GitHub(<code>jaeyong-planner</code>) 푸시 즉시 Vercel 서버리스 API와 정적 웹앱·KMS 전자사전이 함께 배포되는 프로덕션 구조 완성.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-3">
+        <div class="sec-head">
+          <span class="sec-code">1-3</span>
+          <span class="type-pill type-V">V · 실측증거</span>
+          <h2 class="sec-title">1-3. 검증 결과</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><code>tests/symbolic-loop.test.mjs</code> 5개 자동 검증 시나리오(초성 탐색, 바이트 예산, 출판 상용화 루프, 채용 포털 HITL 스몰 브라우저 일시정지, 광고 노이즈 조기 종료) 100% 통과.</li>
+<li><code>LiarAtlas</code> 독립 검증 게이트 <code>gate_status: PASS</code> 및 <code>findings_count: 0</code> 확인.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-4">
+        <div class="sec-head">
+          <span class="sec-code">1-4</span>
+          <span class="type-pill type-P">P · 순차절차</span>
+          <h2 class="sec-title">1-4. 다음 단계 확장 포인트</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>두 번째 서비스 모듈로 캘린더 가용 시간(<code>Free/Busy</code>) 연동 A2A 약속 조율과 스몰 브라우저 실시간 예약 폼 바통 터치를 동일한 CueAtlas <code>Route</code> 위에 확장합니다.</li>
+</ul></div>
+      </section>
+    <section class="sec-card">
+      <h2 class="sec-title" style="margin-bottom:10px;">연결 지식 그래프 (1-Hop Edges)</h2>
+      <div class="edge-list"><a class="edge-chip" href="./WF-cue-symbolic-gmail-briefing.html" title="5단계 심볼로직 이메일 지식 브리핑 루프를 Node.js 서비스 및 웹 콘솔로 실구현"><strong>cites</strong> &rarr; [[WF-cue-symbolic-gmail-briefing]] · 5단계 심볼로직 이메일 지식 브리핑 루프를 Node.js 서비스 및 웹 콘솔로 실구현</a><a class="edge-chip" href="./RULE-agent-zero-trust-hitl.html" title="AWS 스몰 브라우저 볼트 마스킹 주입 및 포털 Takeover/Session Kill 반영"><strong>cites</strong> &rarr; [[RULE-agent-zero-trust-hitl]] · AWS 스몰 브라우저 볼트 마스킹 주입 및 포털 Takeover/Session Kill 반영</a></div>
+    </section>
+  </main>
+</body>
+</html>

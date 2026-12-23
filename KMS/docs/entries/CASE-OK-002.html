@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASE-OK-002 — 성공 패턴: 단말 키 TEE 금고 + PASS·금액 변동 HITL 바통 터치 위임 아키텍처 | MONGLE (Pickle-Next) KMS Atlas</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#ffffff; --ink:#17191c; --muted:#5c6470; --line:#e3dfd7; --accent:#c25219; --accent-soft:#fff3eb; --code-bg:#1b1f24; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; overflow-x:hidden; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .back-link { color:var(--accent); text-decoration:none; font-weight:700; font-size:14px; }
+    .meta-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#f1eee8; color:#2f353d; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+    .badge--foundation { background:var(--accent-soft); border-color:#f4bfa0; color:#9a3c0c; }
+    .badge--project { background:#eef4ff; border-color:#c6d9ff; color:#1d4ed8; }
+    h1 { margin:8px 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.25; letter-spacing:-0.02em; }
+    .key-tag { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--accent); font-weight:700; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+    .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-bottom:1px solid #f0ece4; padding-bottom:10px; margin-bottom:12px; }
+    .sec-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:800; font-size:13px; padding:2px 8px; border-radius:6px; background:#17191c; color:#fff; }
+    .type-pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:#9a3c0c; }
+    .sec-title { margin:0; font-size:17px; }
+    .sec-body p { margin:8px 0; }
+    .sec-body ul { margin:8px 0; padding-left:20px; }
+    .sec-body code { background:#f3efe9; padding:2px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
+    .code-block { background:var(--code-bg); color:#f3f4f6; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .code-block code { background:none; padding:0; color:inherit; }
+    .edge-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .edge-chip { display:inline-block; padding:6px 12px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; text-decoration:none; font-size:13px; max-width:100%; overflow-wrap:anywhere; }
+    .sym-link { color:#7c3aed; font-weight:600; text-decoration:none; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../index.html">&larr; MONGLE (Pickle-Next) KMS Atlas 전자사전으로 돌아가기</a>
+      <span class="muted">원본: <code>knowledge/cases/success/CASE-OK-002-enclave-vault-and-hitl-checkout.md</code></span>
+    </nav>
+    <div class="key-tag">CASE-OK-002</div>
+    <h1>성공 패턴: 단말 키 TEE 금고 + PASS·금액 변동 HITL 바통 터치 위임 아키텍처</h1>
+    <div class="meta-strip">
+      <span class="badge badge--project">프로젝트: pickle-next</span>
+      <span class="badge">성공 케이스 (Success)</span>
+      <span class="badge">V · 실측증거</span>
+      <span class="badge">시점: 2026-12-23 18:05 (verification)</span>
+      
+      
+    </div>
+    
+      <section class="sec-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-code">1</span>
+          <span class="type-pill type-V">V · 실측증거</span>
+          <h2 class="sec-title">1. 성공 케이스: 보안과 편의성을 동시에 잡는 TEE + HITL 바통 터치</h2>
+        </div>
+        <div class="sec-body"></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-1">
+        <div class="sec-head">
+          <span class="sec-code">1-1</span>
+          <span class="type-pill type-V">V · 실측증거</span>
+          <h2 class="sec-title">1-1. 해결하고자 한 상황</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>한국 디지털 생활 서비스(쇼핑 최저가 결제, 정부24 민원 발급, 기차·숙소 예약)는 PASS 본인인증, 카카오페이·카드 앱 최종 비밀번호 등 강력한 본인확인 절차가 필수여서 완전 무인 자동화는 보안상 위험하고 약관에도 충돌합니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-2">
+        <div class="sec-head">
+          <span class="sec-code">1-2</span>
+          <span class="type-pill type-V">V · 실측증거</span>
+          <h2 class="sec-title">1-2. 적용한 해법</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><strong>90%의 번거로운 탐색·폼 입력은 에이전트가, 10%의 결정적 인증·승인은 사람이 수행</strong>하는 바통 터치 UX를 표준화했습니다.</li>
+<li>비밀번호와 카드 정보는 단말 키로 암호화된 금고에서 TEE 엔클레이브를 통해서만 입력란에 주입해 LLM 노출을 원천 차단합니다.</li>
+<li>주소지 변동이나 결제 금액 인상, 예약 만석 등 예외 상황 발생 시 에이전트가 임의로 추정해 밀어붙이지 않고, 즉시 현재 주소를 재확인하거나 현장 대기 가능 시간을 추가 질문해 대안 카드로 보고합니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-3">
+        <div class="sec-head">
+          <span class="sec-code">1-3</span>
+          <span class="type-pill type-V">V · 실측증거</span>
+          <h2 class="sec-title">1-3. 검증 결과 및 재사용 가치</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><code>../design/index.html</code>의 <code>Live Sandbox</code>에 식당 전화 협상, 출장 교통·숙소 예약, 정부24 등본 발급 3대 대표 HITL 바통 터치 플로우를 구현하여 직관적인 승인 UX를 검증했습니다.</li>
+</ul></div>
+      </section>
+    <section class="sec-card">
+      <h2 class="sec-title" style="margin-bottom:10px;">연결 지식 그래프 (1-Hop Edges)</h2>
+      <div class="edge-list"><a class="edge-chip" href="./RULE-agent-zero-trust-hitl.html" title="Zero-Trust 금고 및 HITL 승인 규칙의 대표 실전 구현 패턴"><strong>derived_from</strong> &rarr; [[RULE-agent-zero-trust-hitl]] · Zero-Trust 금고 및 HITL 승인 규칙의 대표 실전 구현 패턴</a><a class="edge-chip" href="./WF-agent-action-execution.html" title="결제·민원·예약에서 검증된 인간-AI 협업 바통 터치 플로우"><strong>cites</strong> &rarr; [[WF-agent-action-execution]] · 결제·민원·예약에서 검증된 인간-AI 협업 바통 터치 플로우</a></div>
+    </section>
+  </main>
+</body>
+</html>

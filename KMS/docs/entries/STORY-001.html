@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORY-001 — Why We Designed a Zero-DB Static HTML Knowledge Atlas | MONGLE (Pickle-Next) KMS Atlas</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#ffffff; --ink:#17191c; --muted:#5c6470; --line:#e3dfd7; --accent:#c25219; --accent-soft:#fff3eb; --code-bg:#1b1f24; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; overflow-x:hidden; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .back-link { color:var(--accent); text-decoration:none; font-weight:700; font-size:14px; }
+    .meta-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#f1eee8; color:#2f353d; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+    .badge--foundation { background:var(--accent-soft); border-color:#f4bfa0; color:#9a3c0c; }
+    .badge--project { background:#eef4ff; border-color:#c6d9ff; color:#1d4ed8; }
+    h1 { margin:8px 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.25; letter-spacing:-0.02em; }
+    .key-tag { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--accent); font-weight:700; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+    .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-bottom:1px solid #f0ece4; padding-bottom:10px; margin-bottom:12px; }
+    .sec-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:800; font-size:13px; padding:2px 8px; border-radius:6px; background:#17191c; color:#fff; }
+    .type-pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:#9a3c0c; }
+    .sec-title { margin:0; font-size:17px; }
+    .sec-body p { margin:8px 0; }
+    .sec-body ul { margin:8px 0; padding-left:20px; }
+    .sec-body code { background:#f3efe9; padding:2px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
+    .code-block { background:var(--code-bg); color:#f3f4f6; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .code-block code { background:none; padding:0; color:inherit; }
+    .edge-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .edge-chip { display:inline-block; padding:6px 12px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; text-decoration:none; font-size:13px; max-width:100%; overflow-wrap:anywhere; }
+    .sym-link { color:#7c3aed; font-weight:600; text-decoration:none; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../index.html">&larr; MONGLE (Pickle-Next) KMS Atlas 전자사전으로 돌아가기</a>
+      <span class="muted">원본: <code>knowledge/stories/STORY-001-living-knowledge-architecture.md</code></span>
+    </nav>
+    <div class="key-tag">STORY-001</div>
+    <h1>Why We Designed a Zero-DB Static HTML Knowledge Atlas</h1>
+    <div class="meta-strip">
+      <span class="badge badge--project">프로젝트: my-project</span>
+      <span class="badge">작업 스토리 (Story/ADR)</span>
+      <span class="badge">T · 용어사전</span>
+      <span class="badge">시점: 2026-12-13 09:30 (architecture)</span>
+      
+      
+    </div>
+    
+      <section class="sec-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-code">1</span>
+          <span class="type-pill type-T">T · 용어사전</span>
+          <h2 class="sec-title">1. 작업 스토리: Zero-DB HTML 전자사전 아키텍처 설계</h2>
+        </div>
+        <div class="sec-body"></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-1">
+        <div class="sec-head">
+          <span class="sec-code">1-1</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-1. 배경과 문제 정의</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>프로젝트가 끝나면 작업 과정, 시행착오, 의사결정 근거가 채팅창이나 개인 메모에 흩어져 다음 프로젝트에서 같은 실수를 반복하는 문제가 있었습니다.</li>
+<li>외부 DB나 SaaS 위키에 종속되면 GitHub에 오픈소스로 공유하거나 다른 개발자가 포크해 즉시 사용하기 어렵습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-2">
+        <div class="sec-head">
+          <span class="sec-code">1-2</span>
+          <span class="type-pill type-D">D · 의사결정</span>
+          <h2 class="sec-title">1-2. 의사결정 및 옵션 비교</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><strong>옵션 A (외부 DB 전용 위키)</strong>: 검색은 강력하지만 설치 장벽이 높고 오프라인/GitHub Pages 배포가 불가능합니다.</li>
+<li><strong>옵션 B (단순 마크다운 폴더)</strong>: Git 관리가 쉽지만 생활어 검색, <code>1-4 -&gt; 1-1~1-3</code> 선행 맥락 복원, 관계 그래프 탐색이 불가능합니다.</li>
+<li><strong>선택 (옵션 C — Git-Native Markdown + Static HTML Atlas + SQL Export)</strong>: 마크다운을 단일 원본(Source of Truth)으로 두고 빌드 한 번으로 오프라인·GitHub Pages 호환 HTML 전자사전과 AI용 <code>CAG_CORE</code>·<code>[K#]</code> 인덱스를 동시 생성합니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-3">
+        <div class="sec-head">
+          <span class="sec-code">1-3</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-3. 기대 효과 및 계승 방식</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>사람은 브라우저에서 전자사전처럼 검색·그래프·타임라인을 탐색하고, AI 코딩 에이전트는 CLI와 <code>CAG_CORE.md</code>로 동일한 지식을 즉시 참조합니다.</li>
+<li>필요 시 <code>npm run export-sql</code>로 Postgres/Supabase pgvector 환경으로도 손실 없이 확장할 수 있습니다.</li>
+</ul></div>
+      </section>
+    <section class="sec-card">
+      <h2 class="sec-title" style="margin-bottom:10px;">연결 지식 그래프 (1-Hop Edges)</h2>
+      <div class="edge-list"><a class="edge-chip" href="./CASE-OK-001.html" title="초기 아키텍처 설계 스토리에서 검증된 선행 맥락 복원 성공 사례"><strong>derived_from</strong> &larr; [[CASE-OK-001]] · 초기 아키텍처 설계 스토리에서 검증된 선행 맥락 복원 성공 사례</a><a class="edge-chip" href="./WF-atlas-trinity.html" title="설계 의도가 표준 트리티 워크플로로 구현됨"><strong>cites</strong> &rarr; [[WF-atlas-trinity]] · 설계 의도가 표준 트리티 워크플로로 구현됨</a></div>
+    </section>
+  </main>
+</body>
+</html>

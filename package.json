@@ -1,0 +1,14 @@
+{
+  "name": "mongle-cueatlas-agent",
+  "version": "3.0.0",
+  "description": "MONGLE (몽글) — CueAtlas 심볼로직 절차기억 루프 × Gmail 지식 브리핑 × AWS 스몰 브라우저 볼트 에이전트",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/symbolic-loop.test.mjs",
+    "demo:mail": "node services/gmail-briefing-service.mjs --demo",
+    "kms:build": "cd KMS && node engine/cli.js build",
+    "kms:verify": "cd KMS && node engine/cli.js verify",
+    "verify:all": "npm test && npm run kms:build && npm run kms:verify"
+  },
+  "license": "MIT"
+}

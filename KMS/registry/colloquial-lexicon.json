@@ -1,0 +1,551 @@
+{
+  "version": "1.0.0",
+  "description": "비전문가 생활어·증상 표현을 정규 기술 토큰·워크플로 심볼·문서 키로 연결하는 범용 스타터 사전 (2음절 이상 가드 적용)",
+  "aliases": [
+    {
+      "alias_term": "옛날 화면",
+      "canonical_concept": "deploy.cache-stale",
+      "canonical_tokens": [
+        "cache",
+        "service worker",
+        "PWA",
+        "캐시 갱신",
+        "version.json",
+        "hard reload"
+      ],
+      "target_sym_id": "PT-DEPLOY",
+      "target_doc_key": "PB-release-checklist",
+      "preferred_type": "P",
+      "domain_tag": "deploy"
+    },
+    {
+      "alias_term": "배포했는데 그대로",
+      "canonical_concept": "deploy.cache-stale",
+      "canonical_tokens": [
+        "deploy",
+        "cache",
+        "CDN",
+        "service worker",
+        "캐시 무효화"
+      ],
+      "target_sym_id": "PT-DEPLOY",
+      "target_doc_key": "PB-release-checklist",
+      "preferred_type": "P",
+      "domain_tag": "deploy"
+    },
+    {
+      "alias_term": "빌드가 죽어",
+      "canonical_concept": "deploy.build-failure",
+      "canonical_tokens": [
+        "build",
+        "ignore",
+        "Cannot find module",
+        "CI",
+        "빌드 실패"
+      ],
+      "target_sym_id": "PT-BUGFIX",
+      "target_doc_key": "CASE-FAIL-001",
+      "preferred_type": "E",
+      "domain_tag": "deploy"
+    },
+    {
+      "alias_term": "글자가 깨져",
+      "canonical_concept": "encoding.utf8-bom",
+      "canonical_tokens": [
+        "UTF-8",
+        "BOM",
+        "CP949",
+        "encoding",
+        "인코딩",
+        "mojibake"
+      ],
+      "target_sym_id": "PT-BUGFIX",
+      "target_doc_key": "CASE-FAIL-001",
+      "preferred_type": "E",
+      "domain_tag": "encoding"
+    },
+    {
+      "alias_term": "한글 깨짐",
+      "canonical_concept": "encoding.utf8-bom",
+      "canonical_tokens": [
+        "UTF-8",
+        "BOM",
+        "CP949",
+        "인코딩",
+        "줄바꿈"
+      ],
+      "target_sym_id": "PT-BUGFIX",
+      "target_doc_key": "CASE-FAIL-001",
+      "preferred_type": "E",
+      "domain_tag": "encoding"
+    },
+    {
+      "alias_term": "옆으로 삐져나와",
+      "canonical_concept": "ui.responsive-overflow",
+      "canonical_tokens": [
+        "375px",
+        "horizontal scroll",
+        "overflow",
+        "반응형",
+        "레이아웃"
+      ],
+      "target_sym_id": "PT-UI-DESIGN",
+      "target_doc_key": "RULE-core-engineering",
+      "preferred_type": "U",
+      "domain_tag": "ui"
+    },
+    {
+      "alias_term": "숨겼는데 보여",
+      "canonical_concept": "ui.hidden-override",
+      "canonical_tokens": [
+        "[hidden]",
+        "display:none",
+        "토글",
+        "CSS"
+      ],
+      "target_sym_id": "PT-UI-DESIGN",
+      "target_doc_key": "RULE-core-engineering",
+      "preferred_type": "U",
+      "domain_tag": "ui"
+    },
+    {
+      "alias_term": "옛날 답이 덮어써",
+      "canonical_concept": "ui.async-race",
+      "canonical_tokens": [
+        "race condition",
+        "async",
+        "debounce",
+        "request sequence",
+        "비동기"
+      ],
+      "target_sym_id": "PT-BUGFIX",
+      "target_doc_key": "RULE-core-engineering",
+      "preferred_type": "E",
+      "domain_tag": "ui"
+    },
+    {
+      "alias_term": "화면에서는 안 돼",
+      "canonical_concept": "qa.e2e-verification",
+      "canonical_tokens": [
+        "E2E",
+        "browser",
+        "console.error",
+        "실구동 검증",
+        "API 통과"
+      ],
+      "target_sym_id": "PT-VERIFY",
+      "target_doc_key": "WF-atlas-trinity",
+      "preferred_type": "G",
+      "domain_tag": "qa"
+    },
+    {
+      "alias_term": "완료라는데 미완성",
+      "canonical_concept": "qa.liar-atlas-gate",
+      "canonical_tokens": [
+        "liar-atlas",
+        "TASK.md",
+        "stub",
+        "TODO",
+        "독립 검증",
+        "Delta Re-prompt"
+      ],
+      "target_sym_id": "PT-VERIFY",
+      "target_doc_key": "WF-atlas-trinity",
+      "preferred_type": "G",
+      "domain_tag": "workflow"
+    },
+    {
+      "alias_term": "절차 까먹었어",
+      "canonical_concept": "workflow.cue-atlas-routing",
+      "canonical_tokens": [
+        "cue-atlas",
+        "cueatlas",
+        "cue-checks.json",
+        "workflow",
+        "선행 절차"
+      ],
+      "target_sym_id": "PT-WORKFLOW",
+      "target_doc_key": "WF-atlas-trinity",
+      "preferred_type": "W",
+      "domain_tag": "workflow"
+    },
+    {
+      "alias_term": "문서 안의 지시",
+      "canonical_concept": "security.prompt-injection",
+      "canonical_tokens": [
+        "prompt injection",
+        "data only",
+        "프롬프트 인젝션",
+        "격리"
+      ],
+      "target_sym_id": "PT-SECURITY",
+      "target_doc_key": "RULE-core-engineering",
+      "preferred_type": "Z",
+      "domain_tag": "security"
+    },
+    {
+      "alias_term": "키가 노출",
+      "canonical_concept": "security.secret-masking",
+      "canonical_tokens": [
+        "secret",
+        "API key",
+        "masking",
+        "비밀값",
+        "환경변수"
+      ],
+      "target_sym_id": "PT-SECURITY",
+      "target_doc_key": "RULE-core-engineering",
+      "preferred_type": "Z",
+      "domain_tag": "security"
+    },
+    {
+      "alias_term": "검색에 안 나와",
+      "canonical_concept": "rag.index-miss",
+      "canonical_tokens": [
+        "index",
+        "colloquial",
+        "preceding context",
+        "인덱싱",
+        "검색 누락"
+      ],
+      "target_sym_id": "PT-KMS",
+      "target_doc_key": "CASE-OK-001",
+      "preferred_type": "P",
+      "domain_tag": "kms"
+    },
+    {
+      "alias_term": "앞 단계가 빠졌어",
+      "canonical_concept": "rag.preceding-context",
+      "canonical_tokens": [
+        "1-1-1",
+        "section_code",
+        "expandPrecedingContext",
+        "선행 맥락",
+        "백업"
+      ],
+      "target_sym_id": "PT-KMS",
+      "target_doc_key": "CASE-OK-001",
+      "preferred_type": "P",
+      "domain_tag": "kms"
+    },
+    {
+      "alias_term": "출간 준비",
+      "canonical_concept": "publish.dual-track-package",
+      "canonical_tokens": [
+        "전자책",
+        "종이책",
+        "EPUB",
+        "인쇄용 PDF",
+        "유페이퍼",
+        "OLD",
+        "판권"
+      ],
+      "target_sym_id": "PT-PUBLISH",
+      "target_doc_key": "PB-book-dual-publishing",
+      "preferred_type": "P",
+      "domain_tag": "publishing"
+    },
+    {
+      "alias_term": "이펍 오류",
+      "canonical_concept": "publish.epub3-validation",
+      "canonical_tokens": [
+        "EPUB 3.0",
+        "mimetype",
+        "ZIP_STORED",
+        "nav.xhtml",
+        "toc.ncx",
+        "XHTML5"
+      ],
+      "target_sym_id": "PT-PUBLISH",
+      "target_doc_key": "PB-book-dual-publishing",
+      "preferred_type": "P",
+      "domain_tag": "publishing"
+    },
+    {
+      "alias_term": "유페이퍼 정가",
+      "canonical_concept": "publish.upaper-price-cap",
+      "canonical_tokens": [
+        "유페이퍼",
+        "20,000원",
+        "HELP 쪽지",
+        "판권 정가",
+        "ISBN"
+      ],
+      "target_sym_id": "PT-PUBLISH",
+      "target_doc_key": "PB-book-dual-publishing",
+      "preferred_type": "P",
+      "domain_tag": "publishing"
+    },
+    {
+      "alias_term": "구버전 섞임",
+      "canonical_concept": "publish.old-isolation",
+      "canonical_tokens": [
+        "OLD",
+        "납품용",
+        "01_유페이퍼_전자책_납품용",
+        "02_출판사_종이책_납품용"
+      ],
+      "target_sym_id": "PT-PUBLISH",
+      "target_doc_key": "PB-book-dual-publishing",
+      "preferred_type": "P",
+      "domain_tag": "publishing"
+    },
+    {
+      "alias_term": "집필 준비",
+      "canonical_concept": "publish.kms-evidence-ledger",
+      "canonical_tokens": [
+        "원전",
+        "근거 대장",
+        "해석 경계",
+        "정본",
+        "집필"
+      ],
+      "target_sym_id": "PT-PUBLISH",
+      "target_doc_key": "PB-book-dual-publishing",
+      "preferred_type": "P",
+      "domain_tag": "publishing"
+    },
+    {
+      "alias_term": "비밀번호 유출",
+      "canonical_concept": "vault.tee-enclave-isolation",
+      "canonical_tokens": [
+        "TEE",
+        "Nitro Enclave",
+        "금고",
+        "단말 열쇠",
+        "복호화",
+        "마스킹"
+      ],
+      "target_sym_id": "PT-VAULT-TEE",
+      "target_doc_key": "RULE-agent-zero-trust-hitl",
+      "preferred_type": "Z",
+      "domain_tag": "security"
+    },
+    {
+      "alias_term": "카드번호 노출",
+      "canonical_concept": "vault.tee-enclave-isolation",
+      "canonical_tokens": [
+        "카드 번호",
+        "금고",
+        "TEE",
+        "암호화",
+        "평문 차단"
+      ],
+      "target_sym_id": "PT-VAULT-TEE",
+      "target_doc_key": "CASE-OK-002",
+      "preferred_type": "Z",
+      "domain_tag": "security"
+    },
+    {
+      "alias_term": "사이트에서 막혔어",
+      "canonical_concept": "browser.hybrid-mcp-routing",
+      "canonical_tokens": [
+        "플랫폼 차단",
+        "3-Tier",
+        "MCP",
+        "공식 API",
+        "격리 브라우저",
+        "약관"
+      ],
+      "target_sym_id": "PT-HYBRID-ROUTE",
+      "target_doc_key": "PB-platform-partnership-compliance",
+      "preferred_type": "P",
+      "domain_tag": "integration"
+    },
+    {
+      "alias_term": "코레일 차단",
+      "canonical_concept": "browser.hybrid-mcp-routing",
+      "canonical_tokens": [
+        "자동화 금지 약관",
+        "공식 제휴",
+        "모두의 AI",
+        "MCP",
+        "폴백"
+      ],
+      "target_sym_id": "PT-HYBRID-ROUTE",
+      "target_doc_key": "PB-platform-partnership-compliance",
+      "preferred_type": "P",
+      "domain_tag": "integration"
+    },
+    {
+      "alias_term": "멋대로 결제",
+      "canonical_concept": "hitl.payment-delta-gate",
+      "canonical_tokens": [
+        "HITL",
+        "사전 승인",
+        "Price-Delta",
+        "금액 변동",
+        "PASS 인증"
+      ],
+      "target_sym_id": "PT-HITL-GATE",
+      "target_doc_key": "WF-agent-action-execution",
+      "preferred_type": "W",
+      "domain_tag": "safety"
+    },
+    {
+      "alias_term": "몰래 전화",
+      "canonical_concept": "voice.caller-approval-disclosure",
+      "canonical_tokens": [
+        "미승인 전화",
+        "발신 승인",
+        "심야 가드",
+        "신원 고지"
+      ],
+      "target_sym_id": "PT-VOICE-CALL",
+      "target_doc_key": "CASE-FAIL-002",
+      "preferred_type": "E",
+      "domain_tag": "voice"
+    },
+    {
+      "alias_term": "보이스피싱 오해",
+      "canonical_concept": "voice.caller-approval-disclosure",
+      "canonical_tokens": [
+        "AI 비서 신원 고지",
+        "사전 알림톡",
+        "통화 중계",
+        "스팸 오인"
+      ],
+      "target_sym_id": "PT-VOICE-CALL",
+      "target_doc_key": "CASE-FAIL-002",
+      "preferred_type": "E",
+      "domain_tag": "voice"
+    },
+    {
+      "alias_term": "한도 다 썼어",
+      "canonical_concept": "growth.daily-quota-ticket",
+      "canonical_tokens": [
+        "새벽 4시",
+        "일일 사용량 한도",
+        "초기화 티켓",
+        "온보딩 쿼터",
+        "아침 브리핑"
+      ],
+      "target_sym_id": "PT-QUOTA-LOOP",
+      "target_doc_key": "STORY-004",
+      "preferred_type": "D",
+      "domain_tag": "growth"
+    },
+    {
+      "alias_term": "주스 디자인",
+      "canonical_concept": "design.juice-favorites-system",
+      "canonical_tokens": [
+        "tryjuice.ai",
+        "Favorites",
+        "--df-rail",
+        "--df-board",
+        "하트 큐레이션"
+      ],
+      "target_sym_id": "PT-UI-JUICE",
+      "target_doc_key": "STORY-003",
+      "preferred_type": "U",
+      "domain_tag": "design"
+    },
+    {
+      "alias_term": "덩어리감 캐릭터",
+      "canonical_concept": "brand.chunky-3d-veo-identity",
+      "canonical_tokens": [
+        "몽글",
+        "MONGLE",
+        "세라믹 클레이",
+        "덩어리감",
+        "Veo 모션",
+        "3D 캐릭터"
+      ],
+      "target_sym_id": "PT-BRAND-3D",
+      "target_doc_key": "STORY-003",
+      "preferred_type": "B",
+      "domain_tag": "brand"
+    },
+    {
+      "alias_term": "등본 삭제",
+      "canonical_concept": "privacy.zero-retention-doc",
+      "canonical_tokens": [
+        "주민등록등본",
+        "정부24",
+        "Zero-Retention",
+        "즉시 파기",
+        "PASS 인증"
+      ],
+      "target_sym_id": "PT-VAULT-TEE",
+      "target_doc_key": "CASE-OK-002",
+      "preferred_type": "V",
+      "domain_tag": "privacy"
+    },
+    {
+      "alias_term": "약속 잡아줘",
+      "canonical_concept": "social.scoped-a2a-scheduling",
+      "canonical_tokens": [
+        "A2A",
+        "에이전트끼리 대화",
+        "Free/Busy",
+        "최소 권한",
+        "약속 조율"
+      ],
+      "target_sym_id": "PT-A2A-SYNC",
+      "target_doc_key": "STORY-002",
+      "preferred_type": "B",
+      "domain_tag": "social"
+    },
+    {
+      "alias_term": "스몰 브라우저",
+      "canonical_concept": "agent.aws-small-browser-vault",
+      "target_doc_keys": [
+        "WF-cue-symbolic-gmail-briefing",
+        "STORY-005",
+        "RULE-agent-zero-trust-hitl"
+      ],
+      "note": "AWS 격리 마이크로VM에서 볼트처럼 뜨는 경량 실행 브라우저 뷰포트"
+    },
+    {
+      "alias_term": "메일 브리핑",
+      "canonical_concept": "agent.gmail-knowledge-briefing-loop",
+      "target_doc_keys": [
+        "WF-cue-symbolic-gmail-briefing",
+        "STORY-005"
+      ],
+      "note": "Gmail 신규 수신 이벤트 발생 시 절차기억 루프로 지식 요약과 추천 조치를 전달하는 기능"
+    },
+    {
+      "alias_term": "심볼로직",
+      "canonical_concept": "atlas.cue-symbolic-procedural-memory",
+      "target_doc_keys": [
+        "WF-cue-symbolic-gmail-briefing",
+        "WF-atlas-trinity",
+        "STORY-005"
+      ],
+      "note": "Cue 고정 키와 Route 결과 분기로 절차기억을 결정론적으로 실행하는 CueAtlas 구조"
+    }
+  ],
+  "doc_edges": [
+    {
+      "from_doc_key": "WF-atlas-trinity",
+      "to_doc_key": "RULE-core-engineering",
+      "edge_kind": "requires",
+      "evidence_note": "모든 작업은 불변 가드레일과 시크릿 보호 규칙을 준수해야 함"
+    },
+    {
+      "from_doc_key": "PB-release-checklist",
+      "to_doc_key": "CASE-FAIL-001",
+      "edge_kind": "prevents",
+      "evidence_note": "배포 전 ignore 파일 및 UTF-8 인코딩 사전 점검으로 빌드/깨짐 재발 방지"
+    },
+    {
+      "from_doc_key": "CASE-OK-001",
+      "to_doc_key": "STORY-001",
+      "edge_kind": "derived_from",
+      "evidence_note": "초기 아키텍처 설계 스토리에서 검증된 선행 맥락 복원 성공 사례"
+    },
+    {
+      "from_doc_key": "PB-release-checklist",
+      "to_doc_key": "WF-atlas-trinity",
+      "edge_kind": "uses_pattern",
+      "evidence_note": "CueAtlas 사전 점검 + LiarAtlas 출구 검증 트리티 패턴 적용"
+    },
+    {
+      "from_doc_key": "PB-book-dual-publishing",
+      "to_doc_key": "WF-atlas-trinity",
+      "edge_kind": "uses_pattern",
+      "evidence_note": "도서 집필·출간 투트랙 패키징에 Atlas Trinity 사전 조회·출구 검증 루프 적용"
+    }
+  ]
+}

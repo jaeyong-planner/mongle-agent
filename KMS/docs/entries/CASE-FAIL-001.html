@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASE-FAIL-001 — Build Script Excluded by Ignore File &amp; Windows CP949 Encoding Corruption | MONGLE (Pickle-Next) KMS Atlas</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#ffffff; --ink:#17191c; --muted:#5c6470; --line:#e3dfd7; --accent:#c25219; --accent-soft:#fff3eb; --code-bg:#1b1f24; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; overflow-x:hidden; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .back-link { color:var(--accent); text-decoration:none; font-weight:700; font-size:14px; }
+    .meta-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#f1eee8; color:#2f353d; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+    .badge--foundation { background:var(--accent-soft); border-color:#f4bfa0; color:#9a3c0c; }
+    .badge--project { background:#eef4ff; border-color:#c6d9ff; color:#1d4ed8; }
+    h1 { margin:8px 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.25; letter-spacing:-0.02em; }
+    .key-tag { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--accent); font-weight:700; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+    .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-bottom:1px solid #f0ece4; padding-bottom:10px; margin-bottom:12px; }
+    .sec-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:800; font-size:13px; padding:2px 8px; border-radius:6px; background:#17191c; color:#fff; }
+    .type-pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:#9a3c0c; }
+    .sec-title { margin:0; font-size:17px; }
+    .sec-body p { margin:8px 0; }
+    .sec-body ul { margin:8px 0; padding-left:20px; }
+    .sec-body code { background:#f3efe9; padding:2px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
+    .code-block { background:var(--code-bg); color:#f3f4f6; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .code-block code { background:none; padding:0; color:inherit; }
+    .edge-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .edge-chip { display:inline-block; padding:6px 12px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; text-decoration:none; font-size:13px; max-width:100%; overflow-wrap:anywhere; }
+    .sym-link { color:#7c3aed; font-weight:600; text-decoration:none; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../index.html">&larr; MONGLE (Pickle-Next) KMS Atlas 전자사전으로 돌아가기</a>
+      <span class="muted">원본: <code>knowledge/cases/failure/CASE-FAIL-001-ignore-file-and-encoding-trap.md</code></span>
+    </nav>
+    <div class="key-tag">CASE-FAIL-001</div>
+    <h1>Build Script Excluded by Ignore File &amp; Windows CP949 Encoding Corruption</h1>
+    <div class="meta-strip">
+      <span class="badge badge--project">프로젝트: my-project</span>
+      <span class="badge">실패 케이스 (Failure)</span>
+      <span class="badge">E · 장애교훈</span>
+      <span class="badge">시점: 2026-12-13 09:50 (incident)</span>
+      
+      
+    </div>
+    
+      <section class="sec-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-code">1</span>
+          <span class="type-pill type-E">E · 장애교훈</span>
+          <h2 class="sec-title">1. 실패 케이스: 배포 ignore 오설정 및 Windows CP949 한글 깨짐</h2>
+        </div>
+        <div class="sec-body"></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-1">
+        <div class="sec-head">
+          <span class="sec-code">1-1</span>
+          <span class="type-pill type-E">E · 장애교훈</span>
+          <h2 class="sec-title">1-1. 상황·증상</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>프로덕션 배포 시 <code>Cannot find module &#39;.../build.js&#39;</code> 오류로 빌드가 즉시 실패했습니다.</li>
+<li>충돌 해결 과정에서 Windows PowerShell 기본 파이프라인으로 Git UTF-8 파일을 다시 저장하면서 한글 주석이 깨진 채(모지바케) 커밋되는 2차 사고가 발생했습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-2">
+        <div class="sec-head">
+          <span class="sec-code">1-2</span>
+          <span class="type-pill type-E">E · 장애교훈</span>
+          <h2 class="sec-title">1-2. 근본 원인</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>배포 제외 파일(<code>.vercelignore</code> 등)에 빌드 스크립트가 들어 있는 소스 디렉터리(<code>web</code>)가 통째로 추가되어, 클라우드 빌더가 소스 파일을 삭제한 뒤 빌드 명령을 실행했습니다.</li>
+<li>Windows PowerShell 5.1 환경에서 명시적 UTF-8 인코딩 지정 없이 외부 명령 출력(<code>git show</code>)을 읽어 파일로 덮어쓰면서 CP949로 디코딩 오류가 발생했습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-3">
+        <div class="sec-head">
+          <span class="sec-code">1-3</span>
+          <span class="type-pill type-Y">Y · 롤백복구</span>
+          <h2 class="sec-title">1-3. 수정 및 롤백 복구 절차</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>배포 제외 파일에서 빌드 필수 디렉터리 항목을 제거하고 로컬 빌드 명령이 에러 0건으로 완료되는지 먼저 확인합니다.</li>
+<li>인코딩이 깨진 커밋은 원격 정본 기준으로 <code>git reset</code> 또는 명시적 UTF-8(<code>-Encoding UTF8</code> / Node <code>fs.writeFileSync(..., &#39;utf8&#39;)</code>)로 복구합니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-4">
+        <div class="sec-head">
+          <span class="sec-code">1-4</span>
+          <span class="type-pill type-E">E · 장애교훈</span>
+          <h2 class="sec-title">1-4. 재발 방지 규칙</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>모든 프로젝트의 배포 체크리스트(<code><a class="sym-link" href="../index.html#entry=PB-release-checklist">[[PB-release-checklist]]</a></code>) 1-1 단계에 ignore 파일 및 UTF-8 무BOM 검증을 고정 편입합니다.</li>
+<li>파일 읽기/쓰기 자동화는 셸 기본 인코딩에 의존하지 않고 Node.js/Python의 명시적 <code>utf8</code> I/O를 사용합니다.</li>
+</ul></div>
+      </section>
+    <section class="sec-card">
+      <h2 class="sec-title" style="margin-bottom:10px;">연결 지식 그래프 (1-Hop Edges)</h2>
+      <div class="edge-list"><a class="edge-chip" href="./PB-release-checklist.html" title="배포 전 ignore 파일 및 UTF-8 인코딩 사전 점검으로 빌드/깨짐 재발 방지"><strong>prevents</strong> &larr; [[PB-release-checklist]] · 배포 전 ignore 파일 및 UTF-8 인코딩 사전 점검으로 빌드/깨짐 재발 방지</a><a class="edge-chip" href="./RULE-core-engineering.html" title="인코딩·배포 전 검증 규칙의 실전 교훈 근거"><strong>derived_from</strong> &rarr; [[RULE-core-engineering]] · 인코딩·배포 전 검증 규칙의 실전 교훈 근거</a></div>
+    </section>
+  </main>
+</body>
+</html>

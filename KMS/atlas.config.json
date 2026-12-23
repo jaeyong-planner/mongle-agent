@@ -1,0 +1,32 @@
+{
+  "atlasName": "MONGLE (Pickle-Next) KMS Atlas",
+  "tagline": "피클(pickle.com/ko) 벤치마킹 실행형 AI 에이전트 × tryjuice.ai/favorites 디자인 × 덩어리감 있는 3D 캐릭터 살아있는 지식 전자사전",
+  "defaultProject": "pickle-next",
+  "knowledgeDir": "knowledge",
+  "outputDir": "docs",
+  "registryDir": "registry",
+  "templatesDir": "templates",
+  "projectsFile": "registry/projects.json",
+  "lexiconFile": "registry/colloquial-lexicon.json",
+  "policiesFile": "registry/info-type-policies.json",
+  "trinity": {
+    "cueAtlas": {
+      "repo": "https://github.com/jaeyong-planner/cue-atlas.git",
+      "localPath": ".atlas-tools/cue-atlas",
+      "atlasDir": "./atlas",
+      "checksFile": "cue-checks.json",
+      "cli": "cueatlas"
+    },
+    "liarAtlas": {
+      "repo": "https://github.com/jaeyong-planner/liar-atlas.git",
+      "localPath": ".atlas-tools/liar-atlas",
+      "planFile": "TASK.md",
+      "cli": "liar-atlas"
+    }
+  },
+  "qualityGates": {
+    "minAliasLengthNonAscii": 2,
+    "requireFoundationForCagCore": true,
+    "forbidSecrets": true
+  }
+}

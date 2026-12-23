@@ -1,0 +1,13 @@
+{
+  "gate_status": "PASS",
+  "verified_at": "2026-12-23T10:11:14.122Z",
+  "plan_items_total": 18,
+  "plan_items_checked": 18,
+  "findings_count": 0,
+  "findings": [],
+  "external_liar_atlas": {
+    "invoked": false,
+    "status": "not_installed"
+  },
+  "delta_reprompt": null
+}

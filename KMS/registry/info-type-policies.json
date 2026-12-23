@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "description": "A~Z 26종 정보 유형별 선행 맥락 복원 정책 (Supabase 018 kms.info_type_policies와 1:1 호환)",
+  "policies": {
+    "A": { "name": "Axiom",         "ko": "절대규칙",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 3, "desc": "예외 조항 및 상위 우선순위 규칙 동반 로드" },
+    "B": { "name": "Background",    "ko": "배경전제",   "expandPreceding": false, "includeParent": true,  "maxBacktrack": 0, "desc": "상위 개요만 포함, 작업 배경과 전제 조건 제공" },
+    "C": { "name": "Concept",       "ko": "개념정의",   "expandPreceding": false, "includeParent": false, "maxBacktrack": 0, "desc": "독립 개념 설명이므로 해당 절만 단독 반환" },
+    "D": { "name": "Decision",      "ko": "의사결정",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 3, "desc": "문제·옵션·선택 근거(1-1~1-3) 체인 동반 반환" },
+    "E": { "name": "ErrorLesson",   "ko": "장애교훈",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 4, "desc": "증상→근본 원인→수정→예방 규칙 세트 동반 반환" },
+    "F": { "name": "FAQ",           "ko": "질의응답",   "expandPreceding": false, "includeParent": false, "maxBacktrack": 0, "desc": "독립 문답이므로 인접 항목 확장 없이 반환" },
+    "G": { "name": "Gate",          "ko": "검증게이트", "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 5, "desc": "통과 기준 및 선행 필수 체크 항목 동반 반환" },
+    "H": { "name": "Handoff",       "ko": "세션인계",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "세션 인계·진행 이력 선행 맥락 동반 반환" },
+    "I": { "name": "Integration",   "ko": "연동계약",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "외부 연동 계약 및 인증 전제 조건 동반 반환" },
+    "J": { "name": "JobBatch",      "ko": "배치작업",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "배치 파이프라인 선행 단계 동반 반환" },
+    "K": { "name": "KPI",           "ko": "성능지표",   "expandPreceding": false, "includeParent": true,  "maxBacktrack": 1, "desc": "평가 기준선 및 상위 측정 조건 동반 반환" },
+    "L": { "name": "Legal",         "ko": "라이선스",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "라이선스·법무 제약 전제 동반 반환" },
+    "M": { "name": "Mapping",       "ko": "스키마매핑", "expandPreceding": false, "includeParent": true,  "maxBacktrack": 1, "desc": "테이블/JSON 상위 헤더 정의만 동반 반환" },
+    "N": { "name": "Notice",        "ko": "변경공지",   "expandPreceding": false, "includeParent": false, "maxBacktrack": 0, "desc": "독립 변경 이력/공지 항목만 반환" },
+    "O": { "name": "Ontology",      "ko": "온톨로지",   "expandPreceding": false, "includeParent": true,  "maxBacktrack": 1, "desc": "상위 클래스·관계 정의만 동반 반환" },
+    "P": { "name": "Procedure",     "ko": "순차절차",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 6, "desc": "1-4 적중 시 1-1~1-3 선행 준비·백업 단계 자동 복원" },
+    "Q": { "name": "QATest",        "ko": "품질테스트", "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "테스트 사전 조건 및 기준선 절 동반 반환" },
+    "R": { "name": "Reference",     "ko": "참조표",     "expandPreceding": false, "includeParent": false, "maxBacktrack": 0, "desc": "독립 참조표이므로 인접 항목 확장 없이 토큰 절약" },
+    "S": { "name": "Snippet",       "ko": "코드명령",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 1, "desc": "직전 주의사항·환경변수 설명 절(N-1) 1개 동반 반환" },
+    "T": { "name": "Term",          "ko": "용어사전",   "expandPreceding": false, "includeParent": false, "maxBacktrack": 0, "desc": "단독 용어 카드만 반환 (인접 용어 오염 차단)" },
+    "U": { "name": "UISpec",        "ko": "화면규칙",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "UI 가드레일 및 반응형 규칙 선행 절 동반 반환" },
+    "V": { "name": "Verification",  "ko": "실측증거",   "expandPreceding": false, "includeParent": true,  "maxBacktrack": 1, "desc": "실측 증거 및 상위 검증 대상 헤더 동반 반환" },
+    "W": { "name": "Workflow",      "ko": "워크플로",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 5, "desc": "CueAtlas/심볼 패턴의 선행 단계 사슬 동반 반환" },
+    "X": { "name": "Exception",     "ko": "예외경계",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 2, "desc": "예외 및 경계 조건의 선행 전제 동반 반환" },
+    "Y": { "name": "YieldRollback", "ko": "롤백복구",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 3, "desc": "롤백 전 백업·상태 확인 선행 단계 동반 반환" },
+    "Z": { "name": "ZeroTrust",     "ko": "보안가드",   "expandPreceding": true,  "includeParent": true,  "maxBacktrack": 3, "desc": "보안 격리·시크릿 마스킹 선행 가드레일 동반 반환" }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "projects": [
+    {
+      "id": "pickle-next",
+      "name": "MONGLE (Pickle-Next 실행형 개인 AI 에이전트)",
+      "status": "active",
+      "started_at": "2026-12-23",
+      "summary": "pickle.com/ko 벤치마킹 기반 3-Tier 하이브리드 실행(공식 MCP + 격리 클라우드 브라우저 + AI 전화), 단말 키 TEE 암호화 금고, HITL 사전 승인 게이트, tryjuice.ai/favorites 디자인 및 덩어리감 있는 3D 캐릭터(Veo 모션)를 통합한 차세대 개인용 AI 에이전트 프로젝트입니다.",
+      "repo": "C:/Users/user/Desktop/피클",
+      "inherited_foundation": [
+        "RULE-core-engineering",
+        "RULE-agent-zero-trust-hitl",
+        "WF-atlas-trinity",
+        "WF-agent-action-execution",
+        "PB-release-checklist",
+        "PB-platform-partnership-compliance",
+        "PB-book-dual-publishing"
+      ]
+    },
+    {
+      "id": "my-project",
+      "name": "KMS Atlas Foundation Seed",
+      "status": "active",
+      "started_at": "2026-12-13",
+      "summary": "KMS Atlas 공통 엔지니어링 불변 가드레일 및 트리티 표준 루프 시드 프로젝트입니다.",
+      "repo": "",
+      "inherited_foundation": [
+        "RULE-core-engineering",
+        "WF-atlas-trinity",
+        "PB-release-checklist",
+        "PB-book-dual-publishing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORY-003 — tryjuice.ai/favorites 디자인 토큰 이식 및 덩어리감 있는 3D 캐릭터·Veo 모션 아이덴티티 설계 | MONGLE (Pickle-Next) KMS Atlas</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#ffffff; --ink:#17191c; --muted:#5c6470; --line:#e3dfd7; --accent:#c25219; --accent-soft:#fff3eb; --code-bg:#1b1f24; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; overflow-x:hidden; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .back-link { color:var(--accent); text-decoration:none; font-weight:700; font-size:14px; }
+    .meta-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#f1eee8; color:#2f353d; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+    .badge--foundation { background:var(--accent-soft); border-color:#f4bfa0; color:#9a3c0c; }
+    .badge--project { background:#eef4ff; border-color:#c6d9ff; color:#1d4ed8; }
+    h1 { margin:8px 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.25; letter-spacing:-0.02em; }
+    .key-tag { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--accent); font-weight:700; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+    .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-bottom:1px solid #f0ece4; padding-bottom:10px; margin-bottom:12px; }
+    .sec-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:800; font-size:13px; padding:2px 8px; border-radius:6px; background:#17191c; color:#fff; }
+    .type-pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:#9a3c0c; }
+    .sec-title { margin:0; font-size:17px; }
+    .sec-body p { margin:8px 0; }
+    .sec-body ul { margin:8px 0; padding-left:20px; }
+    .sec-body code { background:#f3efe9; padding:2px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
+    .code-block { background:var(--code-bg); color:#f3f4f6; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .code-block code { background:none; padding:0; color:inherit; }
+    .edge-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .edge-chip { display:inline-block; padding:6px 12px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; text-decoration:none; font-size:13px; max-width:100%; overflow-wrap:anywhere; }
+    .sym-link { color:#7c3aed; font-weight:600; text-decoration:none; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../index.html">&larr; MONGLE (Pickle-Next) KMS Atlas 전자사전으로 돌아가기</a>
+      <span class="muted">원본: <code>knowledge/stories/STORY-003-juice-favorites-ui-and-chunky-3d-identity.md</code></span>
+    </nav>
+    <div class="key-tag">STORY-003</div>
+    <h1>tryjuice.ai/favorites 디자인 토큰 이식 및 덩어리감 있는 3D 캐릭터·Veo 모션 아이덴티티 설계</h1>
+    <div class="meta-strip">
+      <span class="badge badge--project">프로젝트: pickle-next</span>
+      <span class="badge">작업 스토리 (Story/ADR)</span>
+      <span class="badge">B · 배경전제</span>
+      <span class="badge">시점: 2026-12-23 18:02 (design)</span>
+      
+      
+    </div>
+    
+      <section class="sec-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-code">1</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1. 작업 스토리: Juice Favorites UI × 덩어리감 있는 3D 캐릭터 구축</h2>
+        </div>
+        <div class="sec-body"></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-1">
+        <div class="sec-head">
+          <span class="sec-code">1-1</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-1. 디자인 및 브랜드 요구사항</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>인터페이스 디자인은 <code>https://tryjuice.ai/favorites</code>(Juice-1 디자인 모델 플레이그라운드의 Favorites 뷰)의 감각적인 다크 레일·큐레이션 카드 그리드·플로팅 컴포저 구조를 적용해야 했습니다.</li>
+<li>캐릭터와 영상은 기존 피클의 평면적 자음 캐릭터나 외부 오픈 에셋(Critter)과 완전히 구별되는 <strong>우리만의 독창적 아이덴티티와 묵직한 덩어리감(Chunky Volumetric Mass)</strong>을 살려 3D 아트워크와 Veo 영상으로 제작해야 했습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-2">
+        <div class="sec-head">
+          <span class="sec-code">1-2</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-2. 디자인 토큰 추출 및 조형적 3D 캐릭터 설계 근거</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><strong>Juice Favorites 디자인 시스템 반영</strong>:</li>
+<li>다크 테마 기준 좌측 접이식 레일(<code>--df-rail: #090909</code>), 메인 보드(<code>--df-board: #141413</code>), 카드 표면(<code>--df-card: #1b1b19</code>), 우측 상단 원형 하트 토글(<code>.df-fav[aria-pressed]</code>), 반응형 뷰포트 스위처(<code>Desktop / Tablet / Mobile</code>), 하단 플로팅 오렌지(<code>#FF5A1F</code>) 위임 프롬프트 바를 단일 오프라인 호환 HTML(<code>../design/index.html</code>)로 구현했습니다.</li>
+<li><strong>&#39;덩어리감 있는&#39; 3D 캐릭터 크루 <code>몽글(MONGLE)</code> 창작</strong>:</li>
+<li>무광 세라믹 클레이와 소프트터치 바이닐이 결합된 묵직한 조형미, 제이드 올리브(<code>#566B4D</code>) 후드와 트래버틴 스톤 크림(<code>#EAE2D3</code>) 복부, 주스 탠저린(<code>#FF5A1F</code>) 유틸리티 백팩/이어팟, 따뜻한 앰버 발광 바이저 눈빛을 시그니처 조형 언어로 통일했습니다.</li>
+<li>역할별 4종 유닛(<code>몽글 코어</code>, <code>몽글 금고지기</code>, <code>몽글 보이스</code>, <code>몽글 네비</code>) 고해상도 렌더와 Veo 10초 물리 관성 모션 영상을 생성해 무게감 있는 실재감을 부여했습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-3">
+        <div class="sec-head">
+          <span class="sec-code">1-3</span>
+          <span class="type-pill type-V">V · 실측증거</span>
+          <h2 class="sec-title">1-3. 검증 결과 및 산출물</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>로컬 캐릭터 에셋: <code>../assets/characters/mongle-hero-core.jpg</code>, <code>../assets/characters/mongle-vault-key.jpg</code>, <code>../assets/characters/mongle-voice-call.jpg</code>, <code>../assets/characters/mongle-cloud-browser.jpg</code></li>
+<li>인터랙티브 서비스 프로토타입: <code>../design/index.html</code> (<code>check_web_app.py --self-contained</code> 오류·경고 0건 통과, 한글 <code>word-break: keep-all</code> 조판 검증 완료)</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-4">
+        <div class="sec-head">
+          <span class="sec-code">1-4</span>
+          <span class="type-pill type-B">B · 배경전제</span>
+          <h2 class="sec-title">1-4. 다음 프로젝트로 넘길 기반지식</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>자주 쓰는 에이전트 위임 워크플로를 복잡한 폴더 트리 대신 <code>Favorites</code> 카드 + 원클릭 하트 큐레이션 + 하단 자연어 바 형태로 풀면 비전문가 온보딩 장벽을 획기적으로 낮출 수 있습니다.</li>
+</ul></div>
+      </section>
+    <section class="sec-card">
+      <h2 class="sec-title" style="margin-bottom:10px;">연결 지식 그래프 (1-Hop Edges)</h2>
+      <div class="edge-list"><a class="edge-chip" href="./RULE-core-engineering.html" title="[hidden] 규칙, 375px/1440px 가로 넘침 0px, 오프라인 무결성 준수"><strong>requires</strong> &rarr; [[RULE-core-engineering]] · [hidden] 규칙, 375px/1440px 가로 넘침 0px, 오프라인 무결성 준수</a><a class="edge-chip" href="./STORY-002.html" title="실행형 AI 에이전트 기능을 직관적 큐레이션 카드로 시각화"><strong>derived_from</strong> &rarr; [[STORY-002]] · 실행형 AI 에이전트 기능을 직관적 큐레이션 카드로 시각화</a></div>
+    </section>
+  </main>
+</body>
+</html>

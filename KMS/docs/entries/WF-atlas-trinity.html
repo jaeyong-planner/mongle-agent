@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WF-atlas-trinity — Atlas Trinity Standard Workflow (CueAtlas + KMS Atlas + LiarAtlas) | MONGLE (Pickle-Next) KMS Atlas</title>
+  <style>
+    :root { --bg:#faf8f4; --surface:#ffffff; --ink:#17191c; --muted:#5c6470; --line:#e3dfd7; --accent:#c25219; --accent-soft:#fff3eb; --code-bg:#1b1f24; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; overflow-x:hidden; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .back-link { color:var(--accent); text-decoration:none; font-weight:700; font-size:14px; }
+    .meta-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#f1eee8; color:#2f353d; border:1px solid var(--line); max-width:100%; overflow-wrap:anywhere; }
+    .badge--foundation { background:var(--accent-soft); border-color:#f4bfa0; color:#9a3c0c; }
+    .badge--project { background:#eef4ff; border-color:#c6d9ff; color:#1d4ed8; }
+    h1 { margin:8px 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.25; letter-spacing:-0.02em; }
+    .key-tag { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--accent); font-weight:700; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+    .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-bottom:1px solid #f0ece4; padding-bottom:10px; margin-bottom:12px; }
+    .sec-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:800; font-size:13px; padding:2px 8px; border-radius:6px; background:#17191c; color:#fff; }
+    .type-pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:#9a3c0c; }
+    .sec-title { margin:0; font-size:17px; }
+    .sec-body p { margin:8px 0; }
+    .sec-body ul { margin:8px 0; padding-left:20px; }
+    .sec-body code { background:#f3efe9; padding:2px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
+    .code-block { background:var(--code-bg); color:#f3f4f6; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .code-block code { background:none; padding:0; color:inherit; }
+    .edge-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .edge-chip { display:inline-block; padding:6px 12px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; text-decoration:none; font-size:13px; max-width:100%; overflow-wrap:anywhere; }
+    .sym-link { color:#7c3aed; font-weight:600; text-decoration:none; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../index.html">&larr; MONGLE (Pickle-Next) KMS Atlas 전자사전으로 돌아가기</a>
+      <span class="muted">원본: <code>knowledge/workflows/WF-atlas-trinity.md</code></span>
+    </nav>
+    <div class="key-tag">WF-atlas-trinity</div>
+    <h1>Atlas Trinity Standard Workflow (CueAtlas + KMS Atlas + LiarAtlas)</h1>
+    <div class="meta-strip">
+      <span class="badge badge--project">프로젝트: my-project</span>
+      <span class="badge">프로세스·워크플로 (SOP)</span>
+      <span class="badge">W · 워크플로</span>
+      <span class="badge">시점: 2026-12-13 09:10 (foundation)</span>
+      <span class="badge badge--foundation">기반지식 (Foundation · CAG_CORE)</span>
+      
+    </div>
+    
+      <section class="sec-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-code">1</span>
+          <span class="type-pill type-W">W · 워크플로</span>
+          <h2 class="sec-title">1. Atlas Trinity 표준 작업 워크플로</h2>
+        </div>
+        <div class="sec-body"><p>코딩(실행), 지식 탐색(조회), 지식 축적(HTML 전자사전), 독립 검증을 하나의 루프로 결합한 표준 프로세스입니다.</p></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-1">
+        <div class="sec-head">
+          <span class="sec-code">1-1</span>
+          <span class="type-pill type-P">P · 순차절차</span>
+          <h2 class="sec-title">1-1. 착수 전 — CueAtlas 절차 라우팅 &amp; KMS 지식 조회</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>반복 작업인지 먼저 확인하고 CueAtlas(<code>cueatlas work show</code>)로 현재 작업 단계와 통과 기준을 로드합니다.</li>
+<li>작업 주제나 증상(생활어 포함)을 <code>npm run brief -- &quot;&lt;질문&gt;&quot;</code>으로 조회해 관련 플레이북의 <code>1-1~1-3</code> 선행 전제와 과거 실패 케이스를 먼저 확인합니다.</li>
+<li>새 프로젝트를 시작했다면 <code>npm run init-project -- --id &lt;project-id&gt; --name &quot;&lt;프로젝트명&gt;&quot;</code>으로 기존 기반지식(<code>CAG_CORE</code>)을 상속받습니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-2">
+        <div class="sec-head">
+          <span class="sec-code">1-2</span>
+          <span class="type-pill type-W">W · 워크플로</span>
+          <h2 class="sec-title">1-2. 작업 중 — 코딩과 동시 지식 기록 (Project + Timestamp)</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>프로젝트명(<code>project</code>), 작업 시점(<code>occurred_at</code>), 작업 단계(<code>stage</code>), Git 커밋 해시와 함께 다음 엔티티를 기록합니다.</li>
+<li>작업 스토리·의사결정: <code>npm run record -- --kind story --project &lt;id&gt; --title &quot;...&quot;</code></li>
+<li>성공 케이스: <code>npm run record -- --kind success --project &lt;id&gt; --title &quot;...&quot;</code></li>
+<li>실패 케이스·교훈: <code>npm run record -- --kind failure --project &lt;id&gt; --title &quot;...&quot;</code></li>
+<li>검증 가능한 단계가 JSON 결과를 생성하면 <code>cue-checks.json</code>에 증거를 남깁니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-3">
+        <div class="sec-head">
+          <span class="sec-code">1-3</span>
+          <span class="type-pill type-G">G · 검증게이트</span>
+          <h2 class="sec-title">1-3. 완료 전 — LiarAtlas 독립 검증 게이트</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li>작업 목표와 완료 기준은 루트 <code>TASK.md</code>에 체크리스트와 산출물 경로로 명확히 선언합니다.</li>
+<li><code>npm run verify</code> (또는 설치된 <code>liar-atlas check --plan TASK.md</code>)를 실행해 미완료 항목, 누락 파일, 스텁/TODO, 시크릿 유출, 1음절 생활어 오탐을 독립 감사합니다.</li>
+<li><code>gate_status: FAIL</code>이면 생성된 Delta Re-prompt에 따라 결함만 수정하고 PASS가 나올 때까지 재검증합니다.</li>
+</ul></div>
+      </section>
+
+      <section class="sec-card" id="sec-1-4">
+        <div class="sec-head">
+          <span class="sec-code">1-4</span>
+          <span class="type-pill type-W">W · 워크플로</span>
+          <h2 class="sec-title">1-4. 작업 후 — HTML 전자사전 컴파일 &amp; 기반지식 승격</h2>
+        </div>
+        <div class="sec-body"><ul>
+<li><code>npm run build</code>를 실행해 <code>docs/index.html</code> 전자사전, 개별 항목 HTML(<code>docs/entries/*.html</code>), <code>CAG_CORE.md</code>, <code>foundation-pack.json</code>을 자동 갱신합니다.</li>
+<li>검증된 절차나 실패 예방책은 <code>foundation: true</code>로 승격하고 <code>edges</code>(<code>prevents</code>, <code>fixes</code>, <code>derived_from</code>)로 연결해 다음 프로젝트의 출발 지식으로 남깁니다.</li>
+</ul></div>
+      </section>
+    <section class="sec-card">
+      <h2 class="sec-title" style="margin-bottom:10px;">연결 지식 그래프 (1-Hop Edges)</h2>
+      <div class="edge-list"><a class="edge-chip" href="./RULE-core-engineering.html" title="모든 작업은 불변 가드레일과 시크릿 보호 규칙을 준수해야 함"><strong>requires</strong> &rarr; [[RULE-core-engineering]] · 모든 작업은 불변 가드레일과 시크릿 보호 규칙을 준수해야 함</a><a class="edge-chip" href="./PB-release-checklist.html" title="CueAtlas 사전 점검 + LiarAtlas 출구 검증 트리티 패턴 적용"><strong>uses_pattern</strong> &larr; [[PB-release-checklist]] · CueAtlas 사전 점검 + LiarAtlas 출구 검증 트리티 패턴 적용</a><a class="edge-chip" href="./PB-book-dual-publishing.html" title="도서 집필·출간 투트랙 패키징에 Atlas Trinity 사전 조회·출구 검증 루프 적용"><strong>uses_pattern</strong> &larr; [[PB-book-dual-publishing]] · 도서 집필·출간 투트랙 패키징에 Atlas Trinity 사전 조회·출구 검증 루프 적용</a><a class="edge-chip" href="./STORY-001.html" title="설계 의도가 표준 트리티 워크플로로 구현됨"><strong>cites</strong> &larr; [[STORY-001]] · 설계 의도가 표준 트리티 워크플로로 구현됨</a><a class="edge-chip" href="./WF-agent-action-execution.html" title="사전 맥락 조회 및 사후 검증 게이트 루프 적용"><strong>uses_pattern</strong> &larr; [[WF-agent-action-execution]] · 사전 맥락 조회 및 사후 검증 게이트 루프 적용</a><a class="edge-chip" href="./WF-cue-symbolic-gmail-briefing.html" title="CueAtlas 절차 라우팅 + KMS 1-1-1 선행 맥락 복원 + LiarAtlas 출구 검증 루프 결합"><strong>uses_pattern</strong> &larr; [[WF-cue-symbolic-gmail-briefing]] · CueAtlas 절차 라우팅 + KMS 1-1-1 선행 맥락 복원 + LiarAtlas 출구 검증 루프 결합</a></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+  {
+    "file": "docs/data/verification-report.json",
+    "field": "gate_status",
+    "equals": "PASS",
+    "fields": [
+      "LiarAtlas + KMS Atlas Independent Verification Gate",
+      "Run npm run verify to audit TASK.md, stubs, secrets, lexicon guards, and HTML build outputs",
+      "gate_status must equal PASS with 0 FAIL findings",
+      "kms-atlas-verify-gate"
+    ]
+  }
+]

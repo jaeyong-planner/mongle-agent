@@ -1,0 +1,30 @@
+{
+  "name": "kms-atlas",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "GitHub-native Living Knowledge Atlas combining Carrot KMS (1-1-1 hierarchy, A-Z policies, colloquial bridge, 7-edge graph, CAG_CORE), CueAtlas, LiarAtlas, and a Zero-DB Static HTML Electronic Dictionary.",
+  "scripts": {
+    "build": "node engine/cli.js build",
+    "verify": "node engine/cli.js verify",
+    "brief": "node engine/cli.js brief",
+    "record": "node engine/cli.js record",
+    "init-project": "node engine/cli.js init-project",
+    "trinity": "node engine/cli.js trinity-sync",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm run test && npm run verify"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "kms",
+    "knowledge-management",
+    "contextual-rag",
+    "cag",
+    "cue-atlas",
+    "liar-atlas",
+    "static-html-dictionary",
+    "ai-coding-agents"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,176 @@
+[
+  {
+    "from": "WF-atlas-trinity",
+    "to": "RULE-core-engineering",
+    "rel": "requires",
+    "note": "모든 작업은 불변 가드레일과 시크릿 보호 규칙을 준수해야 함"
+  },
+  {
+    "from": "PB-release-checklist",
+    "to": "CASE-FAIL-001",
+    "rel": "prevents",
+    "note": "배포 전 ignore 파일 및 UTF-8 인코딩 사전 점검으로 빌드/깨짐 재발 방지"
+  },
+  {
+    "from": "CASE-OK-001",
+    "to": "STORY-001",
+    "rel": "derived_from",
+    "note": "초기 아키텍처 설계 스토리에서 검증된 선행 맥락 복원 성공 사례"
+  },
+  {
+    "from": "PB-release-checklist",
+    "to": "WF-atlas-trinity",
+    "rel": "uses_pattern",
+    "note": "CueAtlas 사전 점검 + LiarAtlas 출구 검증 트리티 패턴 적용"
+  },
+  {
+    "from": "PB-book-dual-publishing",
+    "to": "WF-atlas-trinity",
+    "rel": "uses_pattern",
+    "note": "도서 집필·출간 투트랙 패키징에 Atlas Trinity 사전 조회·출구 검증 루프 적용"
+  },
+  {
+    "from": "CASE-FAIL-001",
+    "to": "RULE-core-engineering",
+    "rel": "derived_from",
+    "note": "인코딩·배포 전 검증 규칙의 실전 교훈 근거"
+  },
+  {
+    "from": "CASE-FAIL-002",
+    "to": "STORY-002",
+    "rel": "cites",
+    "note": "2026년 11~12월 국내 실행형 AI 에이전트 초기 시장 보도 사례 분석"
+  },
+  {
+    "from": "CASE-OK-001",
+    "to": "PB-release-checklist",
+    "rel": "cites",
+    "note": "1-4 검색 시 1-1~1-3 선행 절차 자동 복원 실증 대상"
+  },
+  {
+    "from": "CASE-OK-002",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "derived_from",
+    "note": "Zero-Trust 금고 및 HITL 승인 규칙의 대표 실전 구현 패턴"
+  },
+  {
+    "from": "CASE-OK-002",
+    "to": "WF-agent-action-execution",
+    "rel": "cites",
+    "note": "결제·민원·예약에서 검증된 인간-AI 협업 바통 터치 플로우"
+  },
+  {
+    "from": "TERM-pickle-agent-glossary",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "cites",
+    "note": "보안 및 통제 핵심 용어 정의 기준"
+  },
+  {
+    "from": "RULE-agent-zero-trust-hitl",
+    "to": "RULE-core-engineering",
+    "rel": "requires",
+    "note": "코어 시크릿 보호 및 프롬프트 인젝션 데이터 격리 원칙 상속"
+  },
+  {
+    "from": "RULE-agent-zero-trust-hitl",
+    "to": "CASE-FAIL-002",
+    "rel": "prevents",
+    "note": "미승인 외부 발신 및 과잉 개인정보 추론 사고를 시스템 레벨에서 차단"
+  },
+  {
+    "from": "STORY-001",
+    "to": "WF-atlas-trinity",
+    "rel": "cites",
+    "note": "설계 의도가 표준 트리티 워크플로로 구현됨"
+  },
+  {
+    "from": "STORY-002",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "cites",
+    "note": "피클 보안 구조(단말 금고 + Nitro Enclave)와 개선 과제를 절대 규칙으로 명문화"
+  },
+  {
+    "from": "STORY-002",
+    "to": "WF-agent-action-execution",
+    "rel": "cites",
+    "note": "피클의 위임 경험(클라우드 브라우저 + 대신 전화 + A2A)을 표준 워크플로로 확장"
+  },
+  {
+    "from": "STORY-003",
+    "to": "RULE-core-engineering",
+    "rel": "requires",
+    "note": "[hidden] 규칙, 375px/1440px 가로 넘침 0px, 오프라인 무결성 준수"
+  },
+  {
+    "from": "STORY-003",
+    "to": "STORY-002",
+    "rel": "derived_from",
+    "note": "실행형 AI 에이전트 기능을 직관적 큐레이션 카드로 시각화"
+  },
+  {
+    "from": "STORY-004",
+    "to": "STORY-002",
+    "rel": "derived_from",
+    "note": "GOAL에서 정의한 무료 바이럴-원가 소진 딜레마 해결 로드맵"
+  },
+  {
+    "from": "STORY-004",
+    "to": "PB-platform-partnership-compliance",
+    "rel": "cites",
+    "note": "Phase 3 공식 MCP 전환을 통한 작업당 추론·인프라 원가 절감 반영"
+  },
+  {
+    "from": "STORY-005",
+    "to": "WF-cue-symbolic-gmail-briefing",
+    "rel": "cites",
+    "note": "5단계 심볼로직 이메일 지식 브리핑 루프를 Node.js 서비스 및 웹 콘솔로 실구현"
+  },
+  {
+    "from": "STORY-005",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "cites",
+    "note": "AWS 스몰 브라우저 볼트 마스킹 주입 및 포털 Takeover/Session Kill 반영"
+  },
+  {
+    "from": "PB-book-dual-publishing",
+    "to": "RULE-core-engineering",
+    "rel": "requires",
+    "note": "원고·코드·메타데이터 내 시크릿·내부 식별자 노출 금지 및 인코딩 무결성 준수"
+  },
+  {
+    "from": "PB-platform-partnership-compliance",
+    "to": "CASE-FAIL-002",
+    "rel": "fixes",
+    "note": "무단 연동 및 매크로 약관 충돌로 인한 대형 플랫폼 차단 사태의 구조적 해결책"
+  },
+  {
+    "from": "PB-platform-partnership-compliance",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "requires",
+    "note": "제휴 및 브라우저 실행 전 과정에서 사용자 명시 위임 증적 유지"
+  },
+  {
+    "from": "WF-agent-action-execution",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "requires",
+    "note": "모든 위임 실행 단계는 TEE 금고 격리 및 HITL 승인 규칙을 준수함"
+  },
+  {
+    "from": "WF-agent-action-execution",
+    "to": "WF-atlas-trinity",
+    "rel": "uses_pattern",
+    "note": "사전 맥락 조회 및 사후 검증 게이트 루프 적용"
+  },
+  {
+    "from": "WF-cue-symbolic-gmail-briefing",
+    "to": "RULE-agent-zero-trust-hitl",
+    "rel": "requires",
+    "note": "메일 본문 프롬프트 인젝션 격리, 과잉 사생활 추론 금지 및 포털 로그인 HITL 바통 터치 준수"
+  },
+  {
+    "from": "WF-cue-symbolic-gmail-briefing",
+    "to": "WF-atlas-trinity",
+    "rel": "uses_pattern",
+    "note": "CueAtlas 절차 라우팅 + KMS 1-1-1 선행 맥락 복원 + LiarAtlas 출구 검증 루프 결합"
+  }
+]

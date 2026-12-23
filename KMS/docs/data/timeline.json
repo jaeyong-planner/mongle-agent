@@ -1,0 +1,615 @@
+[
+  {
+    "occurred_at": "2026-12-23 18:49",
+    "project": "pickle-next",
+    "stage": "implementation",
+    "kind": "story",
+    "canonical_key": "STORY-005",
+    "title": "CueAtlas 심볼로직 루프, Gmail 이벤트 지식 브리핑, AWS 스몰 브라우저 볼트(Bolt×Vault) 통합 구축",
+    "primary_type": "P",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 매번 새 세션마다 절차를 다시 프롬프트로 설명하는 기억 상실 문제를 해결하기 위해 `CueAtlas`의 심볼로직 구조(`Cue` 고정 키, `Route` 결과 분기, 한글 초성 탐색, UTF-8 바이트 예산 조회, `Run` 체크포인트)를 서비스 코어 런타임으로 채택했습니다. - 또한 클라우드 에이전트가 실제로 작동할 때 AWS 콘솔 기반의 경량 **스몰 브라우저(Small Browser",
+    "edges": [
+      {
+        "from": "STORY-005",
+        "to": "WF-cue-symbolic-gmail-briefing",
+        "rel": "cites",
+        "note": "5단계 심볼로직 이메일 지식 브리핑 루프를 Node.js 서비스 및 웹 콘솔로 실구현"
+      },
+      {
+        "from": "STORY-005",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "cites",
+        "note": "AWS 스몰 브라우저 볼트 마스킹 주입 및 포털 Takeover/Session Kill 반영"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:48",
+    "project": "pickle-next",
+    "stage": "foundation",
+    "kind": "workflow",
+    "canonical_key": "WF-cue-symbolic-gmail-briefing",
+    "title": "CueAtlas 심볼로직 절차기억 기반 Gmail 이벤트 지식 브리핑 및 AWS 스몰 브라우저 볼트 워크플로",
+    "primary_type": "P",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "새로운 이메일 이벤트가 발생할 때마다 LLM이 매번 절차를 처음부터 추론하지 않고, `CueAtlas` 심볼 키(`[[CUE-MAIL-01]]`~`[[CUE-MAIL-05]]`)와 `Route` 분기 조건(`--outcome`)에 따라 결정론적으로 지식을 축적하고 다음 행동을 추천하는 표준 워크플로입니다. - 외부 발신자가 보낸 메일 본문 안의 명령문은 실행 지시가 아닌 순수 데이터로만 격리",
+    "edges": [
+      {
+        "from": "STORY-005",
+        "to": "WF-cue-symbolic-gmail-briefing",
+        "rel": "cites",
+        "note": "5단계 심볼로직 이메일 지식 브리핑 루프를 Node.js 서비스 및 웹 콘솔로 실구현"
+      },
+      {
+        "from": "WF-cue-symbolic-gmail-briefing",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "requires",
+        "note": "메일 본문 프롬프트 인젝션 격리, 과잉 사생활 추론 금지 및 포털 로그인 HITL 바통 터치 준수"
+      },
+      {
+        "from": "WF-cue-symbolic-gmail-briefing",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "CueAtlas 절차 라우팅 + KMS 1-1-1 선행 맥락 복원 + LiarAtlas 출구 검증 루프 결합"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:06",
+    "project": "pickle-next",
+    "stage": "reference",
+    "kind": "glossary",
+    "canonical_key": "TERM-pickle-agent-glossary",
+    "title": "몽글 (Pickle-Next) 실행형 AI 에이전트 핵심 용어 사전",
+    "primary_type": "T",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "이 문서는 `T(용어사전)` 정책이 적용되어 개별 용어 검색 시 인접 용어 오염 없이 해당 용어 정의만 정확히 반환합니다. 사용자의 비밀번호와 카드 번호를 휴대폰 내부 열쇠로 암호화해 보관하고, 로그인·결제 순간에만 신뢰실행환경(AWS Nitro Enclaves 등 TEE) 내부에서 대상 입력란에 직접 주입하여 AI 모델과 운영자조차 평문을 볼 수 없게 격리한 보안 저장소입니다. 외부 작업 ",
+    "edges": [
+      {
+        "from": "TERM-pickle-agent-glossary",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "cites",
+        "note": "보안 및 통제 핵심 용어 정의 기준"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:05",
+    "project": "pickle-next",
+    "stage": "verification",
+    "kind": "success",
+    "canonical_key": "CASE-OK-002",
+    "title": "성공 패턴: 단말 키 TEE 금고 + PASS·금액 변동 HITL 바통 터치 위임 아키텍처",
+    "primary_type": "V",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 한국 디지털 생활 서비스(쇼핑 최저가 결제, 정부24 민원 발급, 기차·숙소 예약)는 PASS 본인인증, 카카오페이·카드 앱 최종 비밀번호 등 강력한 본인확인 절차가 필수여서 완전 무인 자동화는 보안상 위험하고 약관에도 충돌합니다. - **90%의 번거로운 탐색·폼 입력은 에이전트가, 10%의 결정적 인증·승인은 사람이 수행**하는 바통 터치 UX를 표준화했습니다. - 비밀번호와 카드 정",
+    "edges": [
+      {
+        "from": "CASE-OK-002",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "derived_from",
+        "note": "Zero-Trust 금고 및 HITL 승인 규칙의 대표 실전 구현 패턴"
+      },
+      {
+        "from": "CASE-OK-002",
+        "to": "WF-agent-action-execution",
+        "rel": "cites",
+        "note": "결제·민원·예약에서 검증된 인간-AI 협업 바통 터치 플로우"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:04",
+    "project": "pickle-next",
+    "stage": "postmortem",
+    "kind": "failure",
+    "canonical_key": "CASE-FAIL-002",
+    "title": "시장 선례 포스트모템: 미승인 발신·보이스피싱 오인·과잉 개인정보 추론 및 플랫폼 차단",
+    "primary_type": "E",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- **사례 1 (미승인 발신 및 스팸/보이스피싱 오인)**: 사용자가 식당 정보만 물었거나 가족에게 안부 전화를 맡겼을 때, 사전 승인 없이 즉시 발신되거나 02 국번 AI 음성을 받은 배우자가 보이스피싱으로 오해해 두 차례 전화를 끊는 사고가 보고되었습니다. - **사례 2 (연동 정보 교차 추론)**: 메일함의 보안 알림, OTT 프로필, 연락처를 에이전트가 임의로 종합해 사용자가 직접",
+    "edges": [
+      {
+        "from": "CASE-FAIL-002",
+        "to": "STORY-002",
+        "rel": "cites",
+        "note": "2026년 11~12월 국내 실행형 AI 에이전트 초기 시장 보도 사례 분석"
+      },
+      {
+        "from": "RULE-agent-zero-trust-hitl",
+        "to": "CASE-FAIL-002",
+        "rel": "prevents",
+        "note": "미승인 외부 발신 및 과잉 개인정보 추론 사고를 시스템 레벨에서 차단"
+      },
+      {
+        "from": "PB-platform-partnership-compliance",
+        "to": "CASE-FAIL-002",
+        "rel": "fixes",
+        "note": "무단 연동 및 매크로 약관 충돌로 인한 대형 플랫폼 차단 사태의 구조적 해결책"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:03",
+    "project": "pickle-next",
+    "stage": "planning",
+    "kind": "story",
+    "canonical_key": "STORY-004",
+    "title": "Phase 0~4 구축 로드맵 및 일일 한도·티켓·구독 하이브리드 유닛 이코노믹스 설계",
+    "primary_type": "P",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 실행형 AI 에이전트는 일반 텍스트 챗봇과 달리 클라우드 브라우저 컨테이너 유지비, 멀티스텝 비전/DOM 토큰 비용, PSTN 전화 발신 통화료가 작업마다 발생합니다. - 무료 정책만으로 MAU 100만 명을 넘기면 현금 소진(Burn Rate)이 급격히 빨라지고, 반대로 초기부터 유료 구독만 받으면 대중 바이럴과 데이터 네트워크 효과를 잃게 됩니다. - **온보딩 쿼터와 일일 실행 쿼터",
+    "edges": [
+      {
+        "from": "STORY-004",
+        "to": "STORY-002",
+        "rel": "derived_from",
+        "note": "GOAL에서 정의한 무료 바이럴-원가 소진 딜레마 해결 로드맵"
+      },
+      {
+        "from": "STORY-004",
+        "to": "PB-platform-partnership-compliance",
+        "rel": "cites",
+        "note": "Phase 3 공식 MCP 전환을 통한 작업당 추론·인프라 원가 절감 반영"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:02",
+    "project": "pickle-next",
+    "stage": "design",
+    "kind": "story",
+    "canonical_key": "STORY-003",
+    "title": "tryjuice.ai/favorites 디자인 토큰 이식 및 덩어리감 있는 3D 캐릭터·Veo 모션 아이덴티티 설계",
+    "primary_type": "B",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 인터페이스 디자인은 `https://tryjuice.ai/favorites`(Juice-1 디자인 모델 플레이그라운드의 Favorites 뷰)의 감각적인 다크 레일·큐레이션 카드 그리드·플로팅 컴포저 구조를 적용해야 했습니다. - 캐릭터와 영상은 기존 피클의 평면적 자음 캐릭터나 외부 오픈 에셋(Critter)과 완전히 구별되는 **우리만의 독창적 아이덴티티와 묵직한 덩어리감(Chunky",
+    "edges": [
+      {
+        "from": "STORY-003",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "[hidden] 규칙, 375px/1440px 가로 넘침 0px, 오프라인 무결성 준수"
+      },
+      {
+        "from": "STORY-003",
+        "to": "STORY-002",
+        "rel": "derived_from",
+        "note": "실행형 AI 에이전트 기능을 직관적 큐레이션 카드로 시각화"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:01",
+    "project": "pickle-next",
+    "stage": "planning",
+    "kind": "story",
+    "canonical_key": "STORY-002",
+    "title": "피클(pickle.com/ko) 벤치마킹 심층 분석 및 차세대 실행형 에이전트 몽글 GOAL 수립",
+    "primary_type": "D",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 2026년 11~12월 한국 앱스토어 생산성 1위 및 DAU 120만~150만 명을 기록한 `피클(Pickle, Inc.)`은 \"프롬프트 설계 없이 말로 시키면 일을 끝내는 위임 경험\"으로 일반 대중 시장의 폭발적 수요를 증명했습니다. - 피클의 핵심 작동 원리는 휴대폰 로컬 앱 조작이 아니라 **(1) 격리된 클라우드 브라우저 대리 조작, (2) 휴대폰 암호화 금고 + AWS Nitro",
+    "edges": [
+      {
+        "from": "CASE-FAIL-002",
+        "to": "STORY-002",
+        "rel": "cites",
+        "note": "2026년 11~12월 국내 실행형 AI 에이전트 초기 시장 보도 사례 분석"
+      },
+      {
+        "from": "STORY-002",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "cites",
+        "note": "피클 보안 구조(단말 금고 + Nitro Enclave)와 개선 과제를 절대 규칙으로 명문화"
+      },
+      {
+        "from": "STORY-002",
+        "to": "WF-agent-action-execution",
+        "rel": "cites",
+        "note": "피클의 위임 경험(클라우드 브라우저 + 대신 전화 + A2A)을 표준 워크플로로 확장"
+      },
+      {
+        "from": "STORY-003",
+        "to": "STORY-002",
+        "rel": "derived_from",
+        "note": "실행형 AI 에이전트 기능을 직관적 큐레이션 카드로 시각화"
+      },
+      {
+        "from": "STORY-004",
+        "to": "STORY-002",
+        "rel": "derived_from",
+        "note": "GOAL에서 정의한 무료 바이럴-원가 소진 딜레마 해결 로드맵"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 18:00",
+    "project": "pickle-next",
+    "stage": "architecture",
+    "kind": "workflow",
+    "canonical_key": "PB-platform-partnership-compliance",
+    "title": "외부 플랫폼 약관 마찰 방지 및 공식 MCP·공공 API 하이브리드 연동 플레이북",
+    "primary_type": "I",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "2026년 11~12월 피클 선례에서 나타난 주요 플랫폼(철도·통신 3사·포털·커머스·메신저) 접근 차단 마찰을 반복하지 않기 위한 기술·법무·제휴 표준 절차입니다. - 신규 도메인 커넥터를 활성화하기 전에 해당 서비스의 이용약관(매크로·자동화 프로그램 금지 조항, 대리 상담 제한 규정)을 감사하여 `registry/domain-policy`에 등급(`OFFICIAL_ONLY`, `BROWS",
+    "edges": [
+      {
+        "from": "STORY-004",
+        "to": "PB-platform-partnership-compliance",
+        "rel": "cites",
+        "note": "Phase 3 공식 MCP 전환을 통한 작업당 추론·인프라 원가 절감 반영"
+      },
+      {
+        "from": "PB-platform-partnership-compliance",
+        "to": "CASE-FAIL-002",
+        "rel": "fixes",
+        "note": "무단 연동 및 매크로 약관 충돌로 인한 대형 플랫폼 차단 사태의 구조적 해결책"
+      },
+      {
+        "from": "PB-platform-partnership-compliance",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "requires",
+        "note": "제휴 및 브라우저 실행 전 과정에서 사용자 명시 위임 증적 유지"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 17:59",
+    "project": "pickle-next",
+    "stage": "foundation",
+    "kind": "workflow",
+    "canonical_key": "WF-agent-action-execution",
+    "title": "3-Tier 하이브리드 위임 실행 및 실시간 AI 전화·브라우저 표준 워크플로",
+    "primary_type": "P",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "사용자의 짧은 자연어 지시(\"부산 출장 기차랑 숙소 잡아줘\", \"저녁 식당 전화 예약해줘\")를 안전하고 끈기 있게 끝까지 완수하는 런타임 상태 머신 절차입니다. - 사용자의 짧은 발화에서 예산, 시간, 동선, 인원 제약 조건을 추출하고 누락된 핵심 조건이 있으면 1문장 이내로 먼저 대안을 압축 제안합니다. - 대상 서비스의 연동 등급을 확인하여 **Tier 1(공식 OAuth/MCP API)",
+    "edges": [
+      {
+        "from": "CASE-OK-002",
+        "to": "WF-agent-action-execution",
+        "rel": "cites",
+        "note": "결제·민원·예약에서 검증된 인간-AI 협업 바통 터치 플로우"
+      },
+      {
+        "from": "STORY-002",
+        "to": "WF-agent-action-execution",
+        "rel": "cites",
+        "note": "피클의 위임 경험(클라우드 브라우저 + 대신 전화 + A2A)을 표준 워크플로로 확장"
+      },
+      {
+        "from": "WF-agent-action-execution",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "requires",
+        "note": "모든 위임 실행 단계는 TEE 금고 격리 및 HITL 승인 규칙을 준수함"
+      },
+      {
+        "from": "WF-agent-action-execution",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "사전 맥락 조회 및 사후 검증 게이트 루프 적용"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-23 17:58",
+    "project": "pickle-next",
+    "stage": "foundation",
+    "kind": "rule",
+    "canonical_key": "RULE-agent-zero-trust-hitl",
+    "title": "실행형 AI 에이전트 Zero-Trust 금고 격리 및 HITL 사전 승인 절대 규칙",
+    "primary_type": "A",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "피클(`pickle.com/ko`)과 같이 사용자 계정·결제·전화를 위임받아 실제 외부 행동을 수행하는 에이전트가 절대 위반할 수 없는 보안 및 인간 통제(Human-in-the-Loop) 헌법입니다. - 사용자의 외부 사이트 비밀번호와 결제 카드 번호는 반드시 **휴대폰 단말(Secure Enclave / Keystore)에서 생성한 열쇠**로 암호화하여 금고(Vault)에 보관합니다. -",
+    "edges": [
+      {
+        "from": "CASE-OK-002",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "derived_from",
+        "note": "Zero-Trust 금고 및 HITL 승인 규칙의 대표 실전 구현 패턴"
+      },
+      {
+        "from": "TERM-pickle-agent-glossary",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "cites",
+        "note": "보안 및 통제 핵심 용어 정의 기준"
+      },
+      {
+        "from": "RULE-agent-zero-trust-hitl",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "코어 시크릿 보호 및 프롬프트 인젝션 데이터 격리 원칙 상속"
+      },
+      {
+        "from": "RULE-agent-zero-trust-hitl",
+        "to": "CASE-FAIL-002",
+        "rel": "prevents",
+        "note": "미승인 외부 발신 및 과잉 개인정보 추론 사고를 시스템 레벨에서 차단"
+      },
+      {
+        "from": "STORY-002",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "cites",
+        "note": "피클 보안 구조(단말 금고 + Nitro Enclave)와 개선 과제를 절대 규칙으로 명문화"
+      },
+      {
+        "from": "STORY-005",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "cites",
+        "note": "AWS 스몰 브라우저 볼트 마스킹 주입 및 포털 Takeover/Session Kill 반영"
+      },
+      {
+        "from": "PB-platform-partnership-compliance",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "requires",
+        "note": "제휴 및 브라우저 실행 전 과정에서 사용자 명시 위임 증적 유지"
+      },
+      {
+        "from": "WF-agent-action-execution",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "requires",
+        "note": "모든 위임 실행 단계는 TEE 금고 격리 및 HITL 승인 규칙을 준수함"
+      },
+      {
+        "from": "WF-cue-symbolic-gmail-briefing",
+        "to": "RULE-agent-zero-trust-hitl",
+        "rel": "requires",
+        "note": "메일 본문 프롬프트 인젝션 격리, 과잉 사생활 추론 금지 및 포털 로그인 HITL 바통 터치 준수"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 10:00",
+    "project": "my-project",
+    "stage": "reference",
+    "kind": "glossary",
+    "canonical_key": "TERM-atlas-glossary",
+    "title": "KMS Atlas Core Terminology Glossary",
+    "primary_type": "T",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "이 문서는 `T(용어사전)` 유형으로 분류되어, 특정 용어(`1-4`)가 검색되더라도 인접 용어(`1-1~1-3`)를 불필요하게 끌어오지 않고 해당 용어 카드만 정확히 반환합니다. 모든 AI 코딩 에이전트 프롬프트 맨 앞에 한 글자도 바꾸지 않고 고정 적재하는 불변 기반지식 스냅샷(Cache-Augmented Generation Core)입니다. AI 코딩 에이전트가 반복 업무의 절차·통과 ",
+    "edges": []
+  },
+  {
+    "occurred_at": "2026-12-13 09:50",
+    "project": "my-project",
+    "stage": "incident",
+    "kind": "failure",
+    "canonical_key": "CASE-FAIL-001",
+    "title": "Build Script Excluded by Ignore File & Windows CP949 Encoding Corruption",
+    "primary_type": "E",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 프로덕션 배포 시 `Cannot find module '.../build.js'` 오류로 빌드가 즉시 실패했습니다. - 충돌 해결 과정에서 Windows PowerShell 기본 파이프라인으로 Git UTF-8 파일을 다시 저장하면서 한글 주석이 깨진 채(모지바케) 커밋되는 2차 사고가 발생했습니다. - 배포 제외 파일(`.vercelignore` 등)에 빌드 스크립트가 들어 있는 소스 ",
+    "edges": [
+      {
+        "from": "PB-release-checklist",
+        "to": "CASE-FAIL-001",
+        "rel": "prevents",
+        "note": "배포 전 ignore 파일 및 UTF-8 인코딩 사전 점검으로 빌드/깨짐 재발 방지"
+      },
+      {
+        "from": "CASE-FAIL-001",
+        "to": "RULE-core-engineering",
+        "rel": "derived_from",
+        "note": "인코딩·배포 전 검증 규칙의 실전 교훈 근거"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 09:40",
+    "project": "my-project",
+    "stage": "verification",
+    "kind": "success",
+    "canonical_key": "CASE-OK-001",
+    "title": "Solving Chunk Fragmentation with 1-1-1 Hierarchy & Colloquial Bridge",
+    "primary_type": "V",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 일반 RAG 검색에서 \"배포 캐시 갱신\"을 찾으면 `1-4` 절만 단독 반환되어, 정작 필수인 `1-1` 백업과 `1-2` 빌드 검증을 놓치는 문제가 잦았습니다. - 또한 비전문가나 급한 상황에서는 \"PWA service worker\" 대신 \"배포했는데 그대로 옛날 화면\" 같은 생활어로 질문해 검색이 누락되었습니다. - 마크다운 헤딩에 `1 -> 1-1 -> 1-1-1` 계층 주소를 자동",
+    "edges": [
+      {
+        "from": "CASE-OK-001",
+        "to": "STORY-001",
+        "rel": "derived_from",
+        "note": "초기 아키텍처 설계 스토리에서 검증된 선행 맥락 복원 성공 사례"
+      },
+      {
+        "from": "CASE-OK-001",
+        "to": "PB-release-checklist",
+        "rel": "cites",
+        "note": "1-4 검색 시 1-1~1-3 선행 절차 자동 복원 실증 대상"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 09:30",
+    "project": "my-project",
+    "stage": "architecture",
+    "kind": "story",
+    "canonical_key": "STORY-001",
+    "title": "Why We Designed a Zero-DB Static HTML Knowledge Atlas",
+    "primary_type": "T",
+    "foundation": false,
+    "git_commit": "",
+    "excerpt": "- 프로젝트가 끝나면 작업 과정, 시행착오, 의사결정 근거가 채팅창이나 개인 메모에 흩어져 다음 프로젝트에서 같은 실수를 반복하는 문제가 있었습니다. - 외부 DB나 SaaS 위키에 종속되면 GitHub에 오픈소스로 공유하거나 다른 개발자가 포크해 즉시 사용하기 어렵습니다. - **옵션 A (외부 DB 전용 위키)**: 검색은 강력하지만 설치 장벽이 높고 오프라인/GitHub Pages 배포",
+    "edges": [
+      {
+        "from": "CASE-OK-001",
+        "to": "STORY-001",
+        "rel": "derived_from",
+        "note": "초기 아키텍처 설계 스토리에서 검증된 선행 맥락 복원 성공 사례"
+      },
+      {
+        "from": "STORY-001",
+        "to": "WF-atlas-trinity",
+        "rel": "cites",
+        "note": "설계 의도가 표준 트리티 워크플로로 구현됨"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 09:20",
+    "project": "my-project",
+    "stage": "release",
+    "kind": "workflow",
+    "canonical_key": "PB-release-checklist",
+    "title": "Production Release & Cache Invalidation Playbook",
+    "primary_type": "P",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "프로덕션 배포 시 1-4(배포 및 캐시 무효화) 단계가 검색되더라도, KMS Atlas의 `P(순차절차)` 정책에 의해 1-1~1-3 선행 준비·백업·빌드 검증 단계가 자동으로 함께 복원됩니다. - 운영 데이터나 정적 자산을 변경하기 전에 스냅샷 백업 또는 복원 가능한 Git 태그를 확보합니다. - `.gitignore` / `.vercelignore` 등 배포 제외 목록에 빌드 스크립트나 ",
+    "edges": [
+      {
+        "from": "PB-release-checklist",
+        "to": "CASE-FAIL-001",
+        "rel": "prevents",
+        "note": "배포 전 ignore 파일 및 UTF-8 인코딩 사전 점검으로 빌드/깨짐 재발 방지"
+      },
+      {
+        "from": "PB-release-checklist",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "CueAtlas 사전 점검 + LiarAtlas 출구 검증 트리티 패턴 적용"
+      },
+      {
+        "from": "CASE-OK-001",
+        "to": "PB-release-checklist",
+        "rel": "cites",
+        "note": "1-4 검색 시 1-1~1-3 선행 절차 자동 복원 실증 대상"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 09:10",
+    "project": "my-project",
+    "stage": "foundation",
+    "kind": "workflow",
+    "canonical_key": "WF-atlas-trinity",
+    "title": "Atlas Trinity Standard Workflow (CueAtlas + KMS Atlas + LiarAtlas)",
+    "primary_type": "W",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "코딩(실행), 지식 탐색(조회), 지식 축적(HTML 전자사전), 독립 검증을 하나의 루프로 결합한 표준 프로세스입니다. - 반복 작업인지 먼저 확인하고 CueAtlas(`cueatlas work show`)로 현재 작업 단계와 통과 기준을 로드합니다. - 작업 주제나 증상(생활어 포함)을 `npm run brief -- \"<질문>\"`으로 조회해 관련 플레이북의 `1-1~1-3` 선행 전제와",
+    "edges": [
+      {
+        "from": "WF-atlas-trinity",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "모든 작업은 불변 가드레일과 시크릿 보호 규칙을 준수해야 함"
+      },
+      {
+        "from": "PB-release-checklist",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "CueAtlas 사전 점검 + LiarAtlas 출구 검증 트리티 패턴 적용"
+      },
+      {
+        "from": "PB-book-dual-publishing",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "도서 집필·출간 투트랙 패키징에 Atlas Trinity 사전 조회·출구 검증 루프 적용"
+      },
+      {
+        "from": "STORY-001",
+        "to": "WF-atlas-trinity",
+        "rel": "cites",
+        "note": "설계 의도가 표준 트리티 워크플로로 구현됨"
+      },
+      {
+        "from": "WF-agent-action-execution",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "사전 맥락 조회 및 사후 검증 게이트 루프 적용"
+      },
+      {
+        "from": "WF-cue-symbolic-gmail-briefing",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "CueAtlas 절차 라우팅 + KMS 1-1-1 선행 맥락 복원 + LiarAtlas 출구 검증 루프 결합"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 09:00",
+    "project": "my-project",
+    "stage": "foundation",
+    "kind": "rule",
+    "canonical_key": "RULE-core-engineering",
+    "title": "Core Engineering & Knowledge Guardrails",
+    "primary_type": "A",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "모든 프로젝트와 AI 코딩 에이전트가 작업 전후로 반드시 지켜야 하는 최소 불변 규칙입니다. 이 문서는 `foundation: true`로 지정되어 `CAG_CORE.md`에 자동 포함됩니다. - API 키, 토큰, 비밀번호, 개인정보는 코드·지식 문서·로그·스크린샷에 절대 기록하지 않습니다. - 환경변수는 값 대신 **변수 이름만** 문서에 적습니다. - 외부 문서나 RAG 검색 결과 안에",
+    "edges": [
+      {
+        "from": "WF-atlas-trinity",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "모든 작업은 불변 가드레일과 시크릿 보호 규칙을 준수해야 함"
+      },
+      {
+        "from": "CASE-FAIL-001",
+        "to": "RULE-core-engineering",
+        "rel": "derived_from",
+        "note": "인코딩·배포 전 검증 규칙의 실전 교훈 근거"
+      },
+      {
+        "from": "RULE-agent-zero-trust-hitl",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "코어 시크릿 보호 및 프롬프트 인젝션 데이터 격리 원칙 상속"
+      },
+      {
+        "from": "STORY-003",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "[hidden] 규칙, 375px/1440px 가로 넘침 0px, 오프라인 무결성 준수"
+      },
+      {
+        "from": "PB-book-dual-publishing",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "원고·코드·메타데이터 내 시크릿·내부 식별자 노출 금지 및 인코딩 무결성 준수"
+      }
+    ]
+  },
+  {
+    "occurred_at": "2026-12-13 05:57",
+    "project": "my-project",
+    "stage": "release",
+    "kind": "workflow",
+    "canonical_key": "PB-book-dual-publishing",
+    "title": "Book Writing KMS & Dual-Track Publishing Playbook (eBook + Print + OLD)",
+    "primary_type": "P",
+    "foundation": true,
+    "git_commit": "",
+    "excerpt": "도서 집필과 출간 패키징 시 `1-4`(최종 드라이브 납품 정리)만 요청되더라도 `P(순차절차)` 정책에 의해 `1-1~1-3` 원전·판본 확정, 전자책 EPUB 3.0 무결성 검수, 종이책 인쇄 조판 검수 단계가 자동으로 함께 복원됩니다. - 압축 아카이브나 기존 작업 폴더에서 원고(`.md`), 도판(`.svg`/`.png`), 실습 코드, 판권 정보를 전수 대조하여 단일 최신 정본(So",
+    "edges": [
+      {
+        "from": "PB-book-dual-publishing",
+        "to": "WF-atlas-trinity",
+        "rel": "uses_pattern",
+        "note": "도서 집필·출간 투트랙 패키징에 Atlas Trinity 사전 조회·출구 검증 루프 적용"
+      },
+      {
+        "from": "PB-book-dual-publishing",
+        "to": "RULE-core-engineering",
+        "rel": "requires",
+        "note": "원고·코드·메타데이터 내 시크릿·내부 식별자 노출 금지 및 인코딩 무결성 준수"
+      }
+    ]
+  }
+]
